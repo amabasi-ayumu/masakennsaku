@@ -842,12 +842,11 @@ document.addEventListener('keydown', attemptGestureRestore);
 // DOMの構築完了後にフォーム・ボタンのイベントを設定し、一覧を描画する。
 // HTML要素のidを変更した場合は、ここにあるgetElementByIdも合わせて変更する。
 document.addEventListener('DOMContentLoaded', async () => {
-    document.querySelectorAll('#header-search-form, #search-form').forEach(form => {
-        form.addEventListener('submit', event => {
-            event.preventDefault();
-        });
+    document.getElementById('#header-search-form,#search-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const query = event.currentTarget.elements.namedItem('q').value;
+        if (query) openInBackground('https://www.google.com/search?q=' + encodeURIComponent(query));
     });
-});
     document.getElementById('translate-form').addEventListener('submit', event => {
         event.preventDefault();
         const phrase = event.currentTarget.elements.namedItem('text').value;
