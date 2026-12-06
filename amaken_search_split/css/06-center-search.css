@@ -1,0 +1,83 @@
+/* ============================================================================
+   css/06-center-search.css : 中央メイン検索エリア（ロゴ・検索バー・検索ボタン）
+   ============================================================================ */
+
+/* 01. 中央検索コンテナ */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    margin-top: -10vh;
+}
+
+/* 02. メインタイトルロゴとカラーバリエーション */
+.logo {
+    font-size: 80px;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+    color: var(--logo-b);
+    transition: color 0.3s;
+}
+
+.logo .red    { color: var(--logo-r); }
+.logo .blue   { color: var(--logo-b); }
+.logo .yellow { color: var(--logo-y); }
+.logo .green  { color: var(--logo-g); }
+
+/* 03. 角丸の検索入力ボックス */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 10px 20px;
+    margin: 0 auto 30px auto;
+    width: 80%;
+    max-width: 580px;
+    transition: box-shadow 0.2s, background-color 0.3s;
+    background-color: var(--bg-color);
+}
+
+.search-box:hover,
+.search-box:focus-within {
+    box-shadow: 0 1px 6px var(--search-shadow);
+    border-color: transparent;
+}
+
+.search-icon {
+    color: var(--icon-color);
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+.search-input::placeholder {
+    color: var(--icon-color);
+}
+
+/* 04. 検索実行ボタン */
+.buttons button {
+    background-color: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+    border-radius: 4px;
+    color: var(--text-color);
+    font-size: 14px;
+    margin: 0 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.buttons button:hover {
+    background-color: var(--hover-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}

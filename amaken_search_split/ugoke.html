@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+    ============================================================================
+    index.html : アプリケーションの画面構造（HTMLマークアップ）
+    ============================================================================
+    【概要】
+    ページの4つの主要エリア（上部メニュー／左ランチャー／中央検索／右ショートカット）を定義します。
+    各要素の `id` 属性は JavaScript 側から DOM 操作のために参照されるため、
+    変更する場合は `js/` 内の各モジュールもあわせて修正してください。
+    【レスポンシブ仕様】
+    画面幅 900px 以下のスマホ幅では上部管理メニューが折りたたまれ、
+    「中央検索 → 左フォルダー → 右ショートカット」の縦積みレイアウトに切り替わります。
+-->
+<head>
+    <!-- 01. 文字コードとレスポンシブ表示（ビューポート）の設定 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 02. ブラウザタブに表示されるタイトルとファビコン -->
+    <title>天橋 歩の検索</title>
+    <link rel="icon" href="amabasi.ico" type="image/x-icon">
+
+    <!-- 03. スタイルシートの読み込み（css/main.css から機能別CSSを一括インポート） -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- ========================================================================
+         04. 上部メニュー（ヘッダーバー）：翻訳・フォルダー管理・保存／読込・テーマ変更
+         ======================================================================== -->
+    <header class="favorites-bar">
+        <!-- 04-0. 上段バー（PCでは横並び統合・スマホでは画面上部に常時固定表示） -->
+        <div class="mobile-header-row">
+            <!-- スマホ版のみ表示されるブランドロゴ（タップで検索欄へスクロール） -->
+            <a class="mobile-brand" href="#search-section">あまけん</a>
+
+            <!-- スマホ版のみ表示されるヘッダー内検索フォーム -->
+            <form id="header-search-form">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" name="q" class="search-input" placeholder="天橋 歩の検索" required autocomplete="off">
+                </div>
+            </form>
+
+            <!-- Googleアプリランチャーボタン（9つのドット：PC/スマホ共通で常時表示） -->
+            <div class="app-launcher-container">
+                <button type="button" class="nine-dots" id="app-launcher-btn"
+                        title="Googleアプリ一覧" aria-label="Googleアプリ一覧"
+                        aria-expanded="false" aria-controls="app-launcher-menu">
+                    <!-- CSS Grid で 3×3 のドットを描画するための空スパン要素 -->
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <!-- スマホ版のみ表示される管理メニュー開閉ボタン -->
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle"
+                    aria-expanded="false" aria-controls="mobile-action-panel">
+                ☰ メニュー
+            </button>
+        </div>
+
+        <!-- 管理操作ボタン群（PCでは横一列、スマホではメニューボタン押下で展開） -->
+        <div class="header-controls" id="mobile-action-panel">
+            <!-- 04-1. Google翻訳クイック入力フォーム -->
+            <form id="translate-form" class="translate-box">
+                <span class="translate-symbol">🌐</span>
+                <input type="text" name="text" class="translate-input" placeholder="Google翻訳..." required>
+            </form>
+
+            <!-- スマホメニュー内での見出しラベル -->
+            <span class="mobile-menu-group-label">フォルダー（左側）の管理</span>
+
+            <!-- 04-2. 左ランチャー用操作ボタン群 -->
+            <div class="left-tools-group">
+                <!-- ローカルのHTMLフォルダーを選択（File System Access API） -->
+                <button type="button" class="action-btn folder-select-action" id="select-html-folder-btn">📁 HTMLフォルダー</button>
+                <!-- 再訪問時にフォルダーの読み取り権限を復元するボタン（必要時のみ表示） -->
+                <button type="button" id="restore-folder-btn" class="action-btn folder-restore-action" hidden>🔄 フォルダを許可して復元</button>
+
+                <!-- File System Access API 非対応ブラウザ・スマホ向けの複数HTMLファイル選択 -->
+                <input type="file" id="html-files-fallback-input" accept=".html,.htm,text/html" multiple hidden>
+                <button type="button" class="action-btn mobile-only-action" id="select-html-files-btn">📄 HTMLファイル選択</button>
+
+                <!-- .url / .webloc / .json / .csv を含むフォルダーの一括読み込み -->
+                <input type="file" id="url-folder-input" webkitdirectory directory hidden>
+                <button type="button" class="action-btn" id="add-url-btn" title="フォルダー内の .url / .webloc / .json / .csv を一括追加">📁 URLを追加</button>
+
+                <!-- 左ランチャー（フォルダー一覧）のJSON/CSVエクスポート＆インポート -->
+                <button type="button" class="action-btn" id="save-folders-btn">💾 左保存</button>
+                <input type="file" id="import-folders-input" accept=".json,.csv,text/csv,application/json" hidden>
+                <button type="button" class="action-btn" id="load-folders-btn">📂 左読込</button>
+
+                <!-- 左ランチャーの登録情報およびIndexedDBのフォルダー参照を初期化 -->
+                <button type="button" class="action-btn danger-action" id="clear-favorites-btn">🗑 リセット</button>
+            </div>
+
+            <!-- スマホメニュー内での見出しラベル -->
+            <span class="mobile-menu-group-label">ショートカット（右側）・表示設定</span>
+
+            <!-- 04-3. 右側ショートカット・カスタマイズ・テーマ操作エリア -->
+            <div class="right-tools">
+                <!-- 別ウィンドウで総合カスタマイズ画面を開く -->
+                <button type="button" class="action-btn customize-open-action" id="open-customizer-btn" title="別ウィンドウで総合カスタマイズ画面を開く">⚙ 総合カスタマイズ</button>
+                <!-- 右ショートカットのJSON/CSVエクスポート＆インポート -->
+                <button type="button" class="action-btn" id="save-shortcuts-btn">💾 保存</button>
+                <input type="file" id="import-shortcuts-input" accept=".json,.csv,text/csv,application/json" hidden>
+                <button type="button" class="action-btn" id="load-shortcuts-btn">📂 読込</button>
+                <!-- 右ショートカットの1件手動追加 -->
+                <button type="button" class="action-btn" id="add-shortcut-btn">＋ 追加</button>
+                <!-- ライト／ダークテーマ切り替え -->
+                <button type="button" class="theme-btn" id="theme-toggle" title="テーマ切り替え">🌙 テーマ切替</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Googleアプリ一覧の吹き出しポップアップメニュー（JSで中身を動的生成） -->
+    <div class="app-launcher-menu" id="app-launcher-menu" role="dialog" aria-label="Googleアプリ一覧">
+        <div class="app-grid" id="app-launcher-grid"></div>
+    </div>
+
+    <!-- ========================================================================
+         05. 左ランチャー：ローカルHTMLファイル・登録URLフォルダーの一覧表示領域
+         ======================================================================== -->
+    <aside class="left-launcher" id="folders-section" aria-label="フォルダー一覧">
+        <h2 class="mobile-section-title">フォルダー <span>HTML・登録URL</span></h2>
+        <!-- JS（ui-left-launcher.js）によってフォルダー列が動的に描画されます -->
+        <div class="launcher-content" id="launcher-content"></div>
+    </aside>
+
+    <!-- ========================================================================
+         06. 中央検索エリア：メインロゴとGoogle検索フォーム
+         ======================================================================== -->
+    <main class="container" id="search-section">
+        <h1 class="logo">
+            <span class="red" id="main-logo-text">天橋 歩の検索</span>
+        </h1>
+        <form id="search-form">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" name="q" class="search-input" id="main-search-input" placeholder="天橋 歩の検索" required autocomplete="off">
+            </div>
+            <div class="buttons">
+                <button type="submit" id="main-search-btn">天橋 歩の検索</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- ========================================================================
+         07. 右ショートカットエリア：よく使うWebサイトやSteamゲームのランチャー
+         ======================================================================== -->
+    <aside class="sidebar" id="shortcuts-section" aria-label="ショートカット一覧">
+        <h2 class="mobile-section-title">ショートカット <span>Web・Steamゲーム</span></h2>
+        <!-- JS（ui-right-sidebar.js）によってショートカット行が動的に描画されます -->
+        <div class="shortcuts-container" id="shortcut-list"></div>
+    </aside>
+
+    <!-- ========================================================================
+         08. スマホ専用の下部固定ナビゲーションバー（画面幅900px以下で表示）
+         ======================================================================== -->
+    <nav class="mobile-bottom-nav" aria-label="携帯用ナビゲーション">
+        <a href="#search-section"><span aria-hidden="true">🔎</span><span>検索</span></a>
+        <a href="#folders-section"><span aria-hidden="true">📁</span><span>フォルダー</span></a>
+        <a href="#shortcuts-section"><span aria-hidden="true">⭐</span><span>ショートカット</span></a>
+    </nav>
+
+    <!-- ========================================================================
+         09. JavaScript エントリポイント（ES Modules として読み込み）
+         ======================================================================== -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

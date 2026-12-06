@@ -1,0 +1,633 @@
+/* ============================================================================
+   css/07-responsive.css : 携帯・タブレット向けレスポンシブレイアウト
+   ============================================================================
+   【ブレークポイント構成】
+   - 900px以下 : タブレット・標準スマートフォン向け（1カラム縦積み＋下部固定ナビ）
+   - 380px以下 : 小型スマートフォン向け（余白・フォントサイズ微調整）
+   - 330px以下 : 超小型スマートフォン向け（2列グリッドを1列化して見切れを防止）
+   ============================================================================ */
+
+/* 01. 携帯・タブレット対応（画面幅 900px 以下） */
+@media (max-width: 900px) {
+    html {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px; /* アンカーリンク移動時に固定ヘッダーと重ならないように調整 */
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        /* 下部固定ナビ（高さ約60px）＋iPhone等のセーフエリア分の余白を確保 */
+        padding: 0 0 calc(88px + env(safe-area-inset-bottom, 0px)) 0;
+        overflow-x: hidden;
+        overscroll-behavior-x: none;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    /* --- 上部スティッキーヘッダー --- */
+    .favorites-bar {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0 10px;
+        box-shadow: 0 2px 8px var(--shadow-color);
+    }
+
+    .mobile-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        min-height: 56px;
+        padding: 6px 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .mobile-brand {
+        display: inline-block;
+        color: var(--logo-r);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -0.03em;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    #header-search-form {
+        display: block;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    #header-search-form .search-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 4px 10px;
+        margin: 0;
+        border-radius: 19px;
+        overflow: hidden;
+    }
+
+    #header-search-form .search-icon {
+        font-size: 14px;
+        margin-right: 6px;
+        flex: 0 0 auto;
+    }
+
+    #header-search-form .search-input {
+        flex: 1 1 0%;
+        width: 0;
+        min-width: 0;
+        font-size: 16px; /* iOS Safariでの自動ズーム防止のため16px以上を指定 */
+        text-overflow: ellipsis;
+    }
+
+    /* 9つのドットボタン（スマホ時は枠線付き角丸ボタンに整形） */
+    .app-launcher-container {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .nine-dots {
+        width: 16px;
+        height: 16px;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--bg-color);
+    }
+
+    .app-launcher-menu {
+        top: 58px;
+        width: min(296px, calc(100vw - 20px));
+    }
+
+    /* ハンバーガーメニュー開閉ボタン */
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 6px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--bg-color);
+        color: var(--text-color);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .mobile-menu-toggle[aria-expanded="true"] {
+        border-color: var(--logo-b);
+        color: var(--logo-b);
+    }
+
+    /* 折りたたみ式管理メニューパネル */
+    .header-controls {
+        display: none;
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px 0 16px;
+        border-top: 1px solid var(--border-color);
+        max-height: min(78vh, 680px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
+
+    .header-controls.is-open {
+        display: flex;
+    }
+
+    .mobile-menu-group-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--icon-color);
+        margin: 2px 2px -4px;
+    }
+
+    .translate-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .translate-input {
+        flex: 1 1 0%;
+        width: 0;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .left-tools-group,
+    .right-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .left-tools-group .action-btn,
+    .right-tools .action-btn,
+    .right-tools .theme-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        padding: 6px 8px;
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.3;
+        text-align: center;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    #restore-folder-btn:not([hidden]),
+    .right-tools .customize-open-action {
+        grid-column: 1 / -1;
+    }
+
+    .mobile-only-action {
+        display: flex;
+    }
+
+    /* --- 1. 中央検索セクション --- */
+    .container {
+        order: 1;
+        width: 100%;
+        max-width: 680px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 28px 16px 24px;
+        text-align: center;
+        scroll-margin-top: 70px;
+    }
+
+    .logo {
+        margin: 0 0 18px;
+        font-size: clamp(26px, 8.5vw, 56px);
+        letter-spacing: -1.5px;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 50px;
+        padding: 10px 16px;
+        margin-bottom: 14px;
+        overflow: hidden;
+    }
+
+    .search-input {
+        flex: 1 1 0%;
+        width: 0;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .buttons button {
+        min-height: 44px;
+        min-width: 0;
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 10px 24px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    /* --- 2. 左ランチャー＆右ショートカットのカード型縦積み化 --- */
+    .left-launcher,
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-width: 680px;
+        height: auto;
+        min-height: 0;
+        padding: 0 16px;
+        margin: 0 auto 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: visible;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        z-index: auto;
+        scroll-margin-top: 72px;
+    }
+
+    .left-launcher:hover,
+    .sidebar:hover {
+        width: 100%;
+        max-width: 680px;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .left-launcher { order: 2; }
+    .sidebar { order: 3; }
+
+    .mobile-section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0 0 12px;
+        padding: 0 3px;
+        font-size: 18px;
+        color: var(--text-color);
+        min-width: 0;
+    }
+
+    .mobile-section-title span {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--icon-color);
+        flex-shrink: 0;
+    }
+
+    /* フォルダーのアコーディオンカード化 */
+    .launcher-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .folder-col,
+    .folder-col:hover,
+    .folder-col.pinned {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        padding: 0;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        background: var(--bar-bg);
+        overflow: hidden;
+        transition: none;
+    }
+
+    .folder-title,
+    .folder-col:hover .folder-title,
+    .folder-col.pinned .folder-title {
+        margin: 0;
+        padding: 0;
+        border-bottom: 0;
+        text-align: left;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .folder-title-inner,
+    .folder-col:hover .folder-title-inner,
+    .folder-col.pinned .folder-title-inner {
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 52px;
+        padding: 8px 14px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .folder-title-inner > span {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .folder-title .title-text,
+    .folder-col:hover .folder-title .title-text {
+        display: inline;
+    }
+
+    .folder-expand-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 60px;
+        min-height: 36px;
+        padding: 4px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-color);
+        background: var(--bg-color);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .pin-btn,
+    .folder-col:hover .pin-btn,
+    .folder-col.pinned .pin-btn,
+    .folder-col .dock-btn {
+        display: none;
+    }
+
+    /* 「開く」ボタン押下時（.mobile-expanded）のみ中身を表示 */
+    .folder-col.mobile-expanded .dock-btn {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        height: auto;
+        padding: 3px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .folder-col.mobile-expanded .folder-title {
+        border-bottom: 0;
+    }
+
+    .folder-col .dock-btn span.text,
+    .folder-col.pinned .dock-btn span.text {
+        display: inline-block;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        font-size: 14px;
+    }
+
+    .icon-wrapper {
+        width: 52px;
+        min-width: 52px;
+        height: 44px;
+    }
+
+    /* ショートカットのカード行化（タップしやすいボタンサイズに拡大） */
+    .shortcuts-container {
+        gap: 9px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .shortcut-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 58px;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        background: var(--bar-bg);
+        overflow: hidden;
+    }
+
+    .shortcut {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        min-height: 56px;
+        padding-right: 0;
+    }
+
+    .shortcut-icon {
+        width: 46px;
+        min-width: 46px;
+        height: 46px;
+    }
+
+    .shortcut span.text,
+    .sidebar:hover .shortcut span.text {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        padding: 0 4px 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .shortcut-controls,
+    .sidebar:hover .shortcut-row:hover .shortcut-controls {
+        position: static;
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 3px;
+        padding: 0 6px 0 2px;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .ctrl-btn {
+        width: 32px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    /* --- 3. スマホ下部固定ナビゲーション --- */
+    .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 290;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        min-height: 60px;
+        padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--border-color);
+        background: var(--bar-bg);
+        box-shadow: 0 -2px 10px var(--shadow-color);
+        overflow-x: hidden;
+    }
+
+    .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 0;
+        min-height: 47px;
+        border-radius: 12px;
+        color: var(--text-color);
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mobile-bottom-nav a span:first-child {
+        font-size: 20px;
+    }
+
+    .mobile-bottom-nav a:active,
+    .mobile-bottom-nav a:focus-visible {
+        color: var(--logo-b);
+        background: var(--hover-bg);
+    }
+}
+
+/* 02. 小型スマートフォン対応（画面幅 380px 以下） */
+@media (max-width: 380px) {
+    .favorites-bar { padding: 0 8px; }
+    .container, .left-launcher, .sidebar { padding-left: 10px; padding-right: 10px; }
+    .mobile-header-row { gap: 4px; }
+    .mobile-brand { font-size: 14px; }
+    #header-search-form .search-box { padding: 4px 8px; }
+    #header-search-form .search-icon { margin-right: 4px; font-size: 13px; }
+    .nine-dots { padding: 9px; }
+    .mobile-menu-toggle { padding: 6px 8px; font-size: 12px; }
+    .left-tools-group, .right-tools { gap: 6px; }
+
+    .left-tools-group .action-btn,
+    .right-tools .action-btn,
+    .right-tools .theme-btn {
+        min-height: 40px;
+        padding: 6px 6px;
+        font-size: 12px;
+    }
+
+    .logo { font-size: 28px; }
+    .ctrl-btn { width: 28px; height: 34px; font-size: 11px; }
+    .shortcut-icon { width: 40px; min-width: 40px; }
+}
+
+/* 03. 超小型スマートフォン対応（画面幅 330px 以下：ボタンを1列にして見切れゼロに） */
+@media (max-width: 330px) {
+    .left-tools-group,
+    .right-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .mobile-brand { font-size: 13px; }
+    .mobile-menu-toggle { padding: 5px 7px; font-size: 11px; }
+}

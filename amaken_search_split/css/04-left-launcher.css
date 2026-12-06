@@ -1,0 +1,203 @@
+/* ============================================================================
+   css/04-left-launcher.css : 左ランチャー（HTMLファイル・URLフォルダー一覧）
+   ============================================================================
+   通常時は幅 60px のアイコン列としてコンパクトに表示され、
+   マウスホバーまたはピン留め（.pinned）時に展開してリンク名を表示します。
+   ============================================================================ */
+
+/* 01. 左固定ランチャーの外枠 */
+.left-launcher {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    height: 65vh;
+    min-width: 60px;
+    background-color: var(--bar-bg);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-bottom-right-radius: 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    z-index: 200;
+    overflow: hidden;
+    box-shadow: none;
+    transition: box-shadow 0.2s;
+}
+
+.left-launcher:hover {
+    box-shadow: 4px 4px 16px var(--shadow-color);
+}
+
+/* 02. フォルダー列を横方向に並べるコンテナ */
+.launcher-content {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.launcher-content::-webkit-scrollbar {
+    height: 8px;
+}
+
+.launcher-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+/* 03. 各フォルダーの縦列（通常幅 60px） */
+.folder-col {
+    width: 60px;
+    min-width: 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: width 0.2s ease, min-width 0.2s ease, background-color 0.2s ease;
+}
+
+/* ホバー時またはピン留め固定時に横幅を自動展開 */
+.folder-col:hover,
+.folder-col.pinned {
+    width: auto;
+    min-width: 220px;
+    max-width: 320px;
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.folder-col::-webkit-scrollbar {
+    width: 6px;
+}
+
+.folder-col::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+/* 04. フォルダー見出し行 */
+.folder-title {
+    padding: 0 10px 10px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 5px;
+    text-align: center;
+    word-break: break-word;
+}
+
+.folder-title-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.folder-col:hover .folder-title,
+.folder-col.pinned .folder-title {
+    text-align: left;
+    padding: 0 15px 10px 15px;
+}
+
+.folder-col:hover .folder-title-inner,
+.folder-col.pinned .folder-title-inner {
+    justify-content: space-between;
+}
+
+/* 折りたたみ時はフォルダー名を隠し、アイコン（📁）のみ表示 */
+.folder-title .title-text {
+    display: none;
+}
+
+.folder-col:hover .folder-title .title-text,
+.folder-col.pinned .folder-title .title-text {
+    display: inline;
+}
+
+/* 05. ピン留めボタン（📍 / 📌） */
+.pin-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+    margin-left: 5px;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.pin-btn:hover {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.folder-col:hover .pin-btn,
+.folder-col.pinned .pin-btn {
+    display: inline-block;
+}
+
+/* 06. フォルダー内の各リンクボタン */
+.dock-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    text-decoration: none;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    color: var(--text-color);
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.folder-col:hover .dock-btn,
+.folder-col.pinned .dock-btn {
+    justify-content: flex-start;
+}
+
+.dock-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.dock-btn img,
+.dock-btn svg {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.dock-btn span.text {
+    display: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.folder-col:hover .dock-btn span.text,
+.folder-col.pinned .dock-btn span.text {
+    display: inline-block;
+}

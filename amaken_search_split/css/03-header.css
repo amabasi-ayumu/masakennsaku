@@ -1,0 +1,266 @@
+/* ============================================================================
+   css/03-header.css : 上部メニューバー・翻訳ボックス・Googleアプリ一覧
+   ============================================================================ */
+
+/* 01. 上部固定ヘッダーバー全体 */
+.favorites-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 45px;
+    background-color: var(--bar-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 5px 15px;
+    z-index: 300;
+    gap: 5px;
+    transition: background-color 0.3s;
+    flex-wrap: wrap;
+}
+
+/* PCではラッパー要素をフラット化（display: contents）し、flexのorderで並び順を制御 */
+.mobile-header-row,
+.header-controls,
+.left-tools-group {
+    display: contents;
+}
+
+/* PC幅（901px以上）でのヘッダー内要素の並び順定義 */
+@media (min-width: 901px) {
+    .translate-box { order: 1; }
+    #select-html-folder-btn { order: 2; }
+    #restore-folder-btn { order: 3; }
+    #add-url-btn { order: 4; }
+    #save-folders-btn { order: 5; }
+    #load-folders-btn { order: 6; }
+    #clear-favorites-btn { order: 7; }
+    .app-launcher-container { order: 8; } /* リセットボタンのすぐ右隣に配置 */
+    .right-tools { order: 9; }
+}
+
+/* 02. Google翻訳クイック入力ボックス */
+.translate-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 4px 12px;
+    background-color: var(--bg-color);
+    margin-right: 5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.translate-box:focus-within {
+    border-color: var(--logo-b);
+    box-shadow: 0 0 0 1px var(--logo-b);
+}
+
+.translate-symbol {
+    font-size: 14px;
+}
+
+.translate-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 13px;
+    width: 120px;
+    margin-left: 6px;
+}
+
+.translate-input::placeholder {
+    color: var(--icon-color);
+}
+
+/* 03. ヘッダー内の共通アクションボタン */
+.action-btn {
+    background: transparent;
+    border: none;
+    color: var(--logo-b);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 16px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.action-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.customize-open-action {
+    color: var(--logo-g);
+}
+
+/* 04. 右側ツール群（総合カスタマイズ・保存・読込・追加・テーマ切替） */
+.right-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.right-tools .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.right-tools .action-btn:focus-visible {
+    outline: 2px solid var(--logo-b);
+    outline-offset: 2px;
+}
+
+.theme-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    color: var(--text-color);
+}
+
+.theme-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+/* 05. Googleアプリアイコン（9つのドットボタン） */
+.app-launcher-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-left: 2px;
+}
+
+.nine-dots {
+    display: grid;
+    grid-template-columns: repeat(3, 4px);
+    grid-template-rows: repeat(3, 4px);
+    gap: 2px;
+    width: 16px;
+    height: 16px;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    background: transparent;
+    border: none;
+    box-sizing: content-box;
+}
+
+.nine-dots:hover,
+.nine-dots[aria-expanded="true"] {
+    background-color: var(--hover-bg);
+}
+
+.nine-dots span {
+    width: 4px;
+    height: 4px;
+    background-color: var(--icon-color);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* 06. Googleアプリ一覧の吹き出しポップアップメニュー */
+.app-launcher-menu {
+    --arrow-left: 140px; /* JS側からボタン中央位置に合わせて動的に上書き */
+    display: none;
+    position: fixed;
+    top: 56px;
+    right: 12px;
+    width: min(290px, calc(100vw - 24px));
+    background-color: var(--menu-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    padding: 14px;
+    z-index: 450;
+    box-sizing: border-box;
+}
+
+.app-launcher-menu.is-open {
+    display: block;
+}
+
+/* 吹き出しの上向き三角矢印（外枠線） */
+.app-launcher-menu::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: calc(var(--arrow-left) - 10px);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid var(--border-color);
+}
+
+/* 吹き出しの上向き三角矢印（内側塗りつぶし） */
+.app-launcher-menu::after {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: calc(var(--arrow-left) - 9px);
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-bottom: 9px solid var(--menu-bg);
+}
+
+/* 3列グリッドのアプリ一覧 */
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
+}
+
+.app-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 12px;
+    padding: 8px 4px;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+    min-width: 0;
+}
+
+.app-item:hover {
+    background-color: var(--hover-bg);
+}
+
+.app-item img {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+.app-item .app-custom-glyph {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.app-item span.app-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

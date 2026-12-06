@@ -1,0 +1,60 @@
+/* ============================================================================
+   css/02-base.css : ページ全体の基本レイアウト・汎用ユーティリティクラス
+   ============================================================================ */
+
+/* 01. ページ全体のレイアウト設定（PC表示時は中央検索を画面中央に配置） */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Meiryo, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    /* 左右の固定サイドバー（幅60px）と上部ヘッダー（高さ約60px）の余白を確保 */
+    padding-left: 60px;
+    padding-right: 60px;
+    padding-top: 60px;
+    box-sizing: border-box;
+    /* テーマ切り替え時の背景色・文字色の滑らかなトランジション */
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 02. アクションボタン用の色分け補助クラス */
+.folder-select-action {
+    color: #34a853; /* HTMLフォルダー選択（緑） */
+}
+
+.folder-restore-action {
+    color: #fbbc05; /* フォルダー権限復元（黄） */
+}
+
+.danger-action {
+    color: var(--logo-r); /* リセット・削除系（赤） */
+}
+
+/* 03. HTMLの hidden 属性を確実に非表示にする */
+[hidden] {
+    display: none !important;
+}
+
+/* 04. PC表示では非表示にするスマホ専用要素群 */
+.mobile-brand,
+#header-search-form,
+.mobile-menu-toggle,
+.mobile-bottom-nav,
+.mobile-section-title,
+.mobile-only-action,
+.folder-expand-btn,
+.mobile-menu-group-label {
+    display: none;
+}
+
+/* 05. アニメーション軽減設定（OSのアクセシビリティ設定に追従） */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
