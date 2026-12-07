@@ -1,0 +1,11 @@
+/* 別窓の携帯幅対応 */
+@media (max-width: 720px) {
+  .edit-row {
+    grid-template-columns: 36px 1fr; /* グリッドの列構成 */
+  }
+  .edit-row .col-url,
+  .edit-row .col-icon,
+  .edit-row .row-actions {
+    grid-column: 1 / -1;
+  }
+}

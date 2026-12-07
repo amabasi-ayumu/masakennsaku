@@ -1,0 +1,44 @@
+<!-- 基本表示設定パネル。id は対応するJSから参照される。 -->
+    <!-- 1. 基本・テーマ -->
+    <section class="panel active" id="panel-general">
+      <div class="card">
+        <h2>検索ページの基本表示</h2>
+        <p class="desc">ページタイトル、中央ロゴの文字・色、検索ボックスの案内文を変更できます。</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfg-site-title">ブラウザーのタブ名（タイトル）</label>
+            <input type="text" id="cfg-site-title" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="cfg-logo-text">中央ロゴの表示文字</label>
+            <input type="text" id="cfg-logo-text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="cfg-logo-color">中央ロゴの色</label>
+            <select id="cfg-logo-color">
+              <option value="red">レッド（赤）</option>
+              <option value="blue">ブルー（青）</option>
+              <option value="yellow">イエロー（黄）</option>
+              <option value="green">グリーン（緑）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfg-placeholder">検索ボックスのプレースホルダー</label>
+            <input type="text" id="cfg-placeholder" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="cfg-btn-text">検索ボタンの文字</label>
+            <input type="text" id="cfg-btn-text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="cfg-theme">カラーテーマ</label>
+            <select id="cfg-theme">
+              <option value="auto">OSの設定に合わせる（自動）</option>
+              <option value="light">☀️ 明るいテーマ（ライト）</option>
+              <option value="dark">🌙 暗いテーマ（ダーク）</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+

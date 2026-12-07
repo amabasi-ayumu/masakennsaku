@@ -1,0 +1,19 @@
+/* ダークテーマの色変数。読み込み順は index.html を参照。 */
+/* 02. 暗いテーマの共通色 */
+[data-theme="dark"] {
+    --bg-color: #202124;
+    --text-color: #e8eaed;
+    --bar-bg: #303134;
+    --border-color: #5f6368;
+    --hover-bg: #3c4043;
+    --icon-bg: #303134;
+    --btn-bg: #303134;
+    --menu-bg: #303134;
+    --shadow-color: rgba(0,0,0,0.5);
+    --search-shadow: rgba(0, 0, 0, 0.5);
+    --icon-color: #9aa0a6;
+    --logo-b: #8ab4f8;
+    --logo-r: #f28b82;
+    --logo-y: #fde293;
+    --logo-g: #81c995;
+}

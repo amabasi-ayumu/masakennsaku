@@ -1,0 +1,61 @@
+/* 操作ボタンとテーマ切替。読み込み順は index.html を参照。 */
+.action-btn {
+    background: transparent; /* 背景 */
+    border: none; /* 枠線 */
+    color: var(--logo-b); /* 文字色 */
+    font-size: 13px; /* 文字サイズ */
+    font-weight: bold; /* 文字の太さ */
+    cursor: pointer; /* マウスポインター */
+    padding: 6px 10px; /* 内側の余白 */
+    border-radius: 16px; /* 角の丸み */
+    transition: background-color 0.2s; /* 状態変化のアニメーション */
+    white-space: nowrap; /* 空白・折り返しの扱い */
+}
+
+    .action-btn:hover {
+        background-color: var(--hover-bg); /* 背景色 */
+    }
+
+.customize-open-action {
+    color: var(--logo-g); /* 文字色 */
+}
+
+/* PCでは左操作グループをそのまま横並びにする */
+.left-tools-group {
+    display: contents; /* 表示方式 */
+}
+
+.right-tools .action-btn {
+    display: inline-flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    justify-content: center; /* 主軸方向の配置 */
+    text-decoration: none;
+    white-space: nowrap; /* 空白・折り返しの扱い */
+}
+
+    .right-tools .action-btn:focus-visible {
+        outline: 2px solid var(--logo-b); /* 外側の輪郭線 */
+        outline-offset: 2px;
+    }
+
+.right-tools {
+    margin-left: auto;
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    gap: 4px; /* 要素間の間隔 */
+}
+
+.theme-btn {
+    background: transparent; /* 背景 */
+    border: none; /* 枠線 */
+    font-size: 18px; /* 文字サイズ */
+    cursor: pointer; /* マウスポインター */
+    padding: 8px; /* 内側の余白 */
+    border-radius: 50%; /* 角の丸み */
+    transition: background-color 0.2s; /* 状態変化のアニメーション */
+    color: var(--text-color); /* 文字色 */
+}
+
+    .theme-btn:hover {
+        background-color: var(--hover-bg); /* 背景色 */
+    }

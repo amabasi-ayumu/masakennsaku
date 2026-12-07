@@ -1,0 +1,12 @@
+/* PCでの上部ボタンの並び順。読み込み順は index.html を参照。 */
+@media (min-width: 901px) {
+    .translate-box { order: 1; }
+    #select-html-folder-btn { order: 2; }
+    #restore-folder-btn { order: 3; }
+    #add-url-btn { order: 4; }
+    #save-folders-btn { order: 5; }
+    #load-folders-btn { order: 6; }
+    #clear-favorites-btn { order: 7; }
+    .app-launcher-container { order: 8; }
+    .right-tools { order: 9; }
+}

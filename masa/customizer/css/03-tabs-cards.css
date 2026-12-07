@@ -1,0 +1,48 @@
+/* タブ・パネル・カード */
+nav.tabs {
+  background: var(--card); /* 背景 */
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px; /* 内側の余白 */
+  display: flex; /* 表示方式 */
+  gap: 4px; /* 要素間の間隔 */
+  overflow-x: auto; /* 横方向のはみ出し */
+}
+.tab-btn {
+  border: none; /* 枠線 */
+  background: transparent; /* 背景 */
+  color: var(--muted); /* 文字色 */
+  font: inherit;
+  font-size: 14px; /* 文字サイズ */
+  font-weight: 700; /* 文字の太さ */
+  padding: 12px 16px; /* 内側の余白 */
+  cursor: pointer; /* マウスポインター */
+  border-bottom: 3px solid transparent;
+  white-space: nowrap; /* 空白・折り返しの扱い */
+}
+.tab-btn.active {
+  color: var(--accent); /* 文字色 */
+  border-bottom-color: var(--accent);
+}
+main {
+  max-width: 920px; /* 最大幅 */
+  margin: 20px auto; /* 外側の余白 */
+  padding: 0 16px 48px; /* 内側の余白 */
+}
+.panel { display: none; }
+.panel.active { display: block; }
+.card {
+  background: var(--card); /* 背景 */
+  border: 1px solid var(--border); /* 枠線 */
+  border-radius: 14px; /* 角の丸み */
+  padding: 18px; /* 内側の余白 */
+  margin-bottom: 16px;
+}
+.card h2 {
+  margin: 0 0 12px; /* 外側の余白 */
+  font-size: 16px; /* 文字サイズ */
+}
+.card p.desc {
+  margin: 0 0 14px; /* 外側の余白 */
+  font-size: 13px; /* 文字サイズ */
+  color: var(--muted); /* 文字色 */
+}

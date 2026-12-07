@@ -1,0 +1,40 @@
+/* 共通補助スタイルとPC時の非表示要素。読み込み順は index.html を参照。 */
+/* ========================================================================
+   08. その他
+   ======================================================================== */
+.folder-select-action {
+    color: #34a853; /* 文字色 */
+}
+
+.folder-restore-action {
+    color: #fbbc05; /* 文字色 */
+}
+
+.danger-action {
+    color: var(--logo-r); /* 文字色 */
+}
+
+[hidden] {
+    display: none !important; /* 表示方式 */
+}
+
+.translate-symbol {
+    font-size: 14px; /* 文字サイズ */
+}
+
+.mobile-brand,
+#header-search-form,
+.mobile-menu-toggle,
+.mobile-bottom-nav,
+.mobile-section-title,
+.mobile-only-action,
+.folder-expand-btn,
+.mobile-menu-group-label {
+    display: none; /* 表示方式 */
+}
+
+/* PCではフラット化して並び順を制御（「リセット」の隣にGoogleアプリボタンを配置） */
+.mobile-header-row,
+.header-controls {
+    display: contents; /* 表示方式 */
+}

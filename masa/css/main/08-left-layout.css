@@ -1,0 +1,74 @@
+/* 左ランチャーの外枠・スクロール・フォルダー列。読み込み順は index.html を参照。 */
+/* ========================================================================
+   05. 左ランチャー
+   ======================================================================== */
+.left-launcher {
+    position: fixed; /* 配置方式 */
+    top: 60px; /* 上端からの位置 */
+    left: 0; /* 左端からの位置 */
+    height: 65vh; /* 高さ */
+    min-width: 60px; /* 最小幅 */
+    background-color: var(--bar-bg); /* 背景色 */
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-bottom-right-radius: 16px;
+    display: flex; /* 表示方式 */
+    flex-direction: row; /* フレックスの並び方向 */
+    align-items: flex-start; /* 交差軸方向の配置 */
+    z-index: 200; /* 重なり順 */
+    overflow: hidden; /* はみ出しの扱い */
+    box-shadow: none; /* 影 */
+    transition: box-shadow 0.2s; /* 状態変化のアニメーション */
+}
+
+    .left-launcher:hover {
+        box-shadow: 4px 4px 16px var(--shadow-color); /* 影 */
+    }
+
+.launcher-content {
+    display: flex; /* 表示方式 */
+    flex-direction: row; /* フレックスの並び方向 */
+    height: 100%; /* 高さ */
+    overflow-x: auto; /* 横方向のはみ出し */
+    overflow-y: hidden; /* 縦方向のはみ出し */
+}
+
+    .launcher-content::-webkit-scrollbar {
+        height: 8px; /* 高さ */
+    }
+
+    .launcher-content::-webkit-scrollbar-thumb {
+        background: var(--border-color); /* 背景 */
+        border-radius: 4px; /* 角の丸み */
+    }
+
+.folder-col {
+    width: 60px; /* 横幅 */
+    min-width: 60px; /* 最小幅 */
+    height: 100%; /* 高さ */
+    display: flex; /* 表示方式 */
+    flex-direction: column; /* フレックスの並び方向 */
+    border-right: 1px solid var(--border-color);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow-y: auto; /* 縦方向のはみ出し */
+    overflow-x: hidden; /* 横方向のはみ出し */
+    box-sizing: border-box; /* 幅・高さの計算方法 */
+    transition: width 0.2s ease, min-width 0.2s ease, background-color 0.2s ease; /* 状態変化のアニメーション */
+}
+
+    .folder-col:hover {
+        width: auto; /* 横幅 */
+        min-width: 220px; /* 最小幅 */
+        max-width: 320px; /* 最大幅 */
+        background-color: rgba(0, 0, 0, 0.02); /* 背景色 */
+    }
+
+    .folder-col::-webkit-scrollbar {
+        width: 6px; /* 横幅 */
+    }
+
+    .folder-col::-webkit-scrollbar-thumb {
+        background: var(--border-color); /* 背景 */
+        border-radius: 3px; /* 角の丸み */
+    }

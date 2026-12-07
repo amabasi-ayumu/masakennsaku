@@ -1,0 +1,34 @@
+/* 中央検索エリアとロゴ。読み込み順は index.html を参照。 */
+/* ========================================================================
+   07. 中央検索
+   ======================================================================== */
+.container {
+    text-align: center; /* 文字の揃え方 */
+    width: 100%; /* 横幅 */
+    max-width: 600px; /* 最大幅 */
+    margin-top: -10vh;
+}
+
+.logo {
+    font-size: 80px; /* 文字サイズ */
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+    color: var(--logo-b); /* 文字色 */
+    transition: color 0.3s; /* 状態変化のアニメーション */
+}
+
+    .logo .red {
+        color: var(--logo-r); /* 文字色 */
+    }
+
+    .logo .blue {
+        color: var(--logo-b); /* 文字色 */
+    }
+
+    .logo .yellow {
+        color: var(--logo-y); /* 文字色 */
+    }
+
+    .logo .green {
+        color: var(--logo-g); /* 文字色 */
+    }

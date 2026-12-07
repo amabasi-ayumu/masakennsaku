@@ -1,0 +1,14 @@
+<!-- 全体保存と復元パネル。id は対応するJSから参照される。 -->
+    <!-- 5. 全体保存・復元 -->
+    <section class="panel" id="panel-backup">
+      <div class="card">
+        <h2>全設定のバックアップ・復元</h2>
+        <p class="desc">基本表示設定・右ショートカット・左フォルダー・Googleアプリを1つのJSONファイルにまとめて保存・復元できます。</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="export-all-json-btn">💾 全設定をJSON保存</button>
+          <input type="file" id="import-all-json-input" accept=".json,application/json" hidden>
+          <button type="button" class="btn" id="import-all-json-btn">📂 全設定JSONを読み込み</button>
+          <button type="button" class="btn btn-danger" id="reset-design-btn">🗑 デザイン・アプリ設定のみ初期化</button>
+        </div>
+      </div>
+    </section>

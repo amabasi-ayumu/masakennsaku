@@ -1,0 +1,44 @@
+/* 右ショートカット外枠。読み込み順は index.html を参照。 */
+/* ========================================================================
+   06. 右ショートカット
+   ======================================================================== */
+.sidebar {
+    position: fixed; /* 配置方式 */
+    top: 60px; /* 上端からの位置 */
+    right: 0; /* 右端からの位置 */
+    width: 60px; /* 横幅 */
+    height: 65vh; /* 高さ */
+    background-color: var(--bar-bg); /* 背景色 */
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-bottom-left-radius: 16px;
+    display: flex; /* 表示方式 */
+    flex-direction: column; /* フレックスの並び方向 */
+    align-items: flex-start; /* 交差軸方向の配置 */
+    padding-top: 10px;
+    padding-bottom: 20px;
+    z-index: 200; /* 重なり順 */
+    overflow-x: hidden; /* 横方向のはみ出し */
+    overflow-y: hidden; /* 縦方向のはみ出し */
+}
+
+    .sidebar:hover {
+        width: 280px; /* 横幅 */
+        box-shadow: -4px 4px 16px var(--shadow-color); /* 影 */
+        overflow-y: auto; /* 縦方向のはみ出し */
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 8px; /* 横幅 */
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: var(--border-color); /* 背景 */
+        border-radius: 4px; /* 角の丸み */
+    }
+
+.shortcuts-container {
+    width: 100%; /* 横幅 */
+    display: flex; /* 表示方式 */
+    flex-direction: column; /* フレックスの並び方向 */
+}

@@ -1,0 +1,71 @@
+/* 携帯版ショートカットと操作ボタン。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    .shortcuts-container {
+        gap: 9px; /* 要素間の間隔 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+    }
+
+    .shortcut-row {
+        display: flex; /* 表示方式 */
+        align-items: center; /* 交差軸方向の配置 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        min-height: 58px; /* 最小高さ */
+        border: 1px solid var(--border-color); /* 枠線 */
+        border-radius: 14px; /* 角の丸み */
+        background: var(--bar-bg); /* 背景 */
+        overflow: hidden; /* はみ出しの扱い */
+    }
+
+    .shortcut {
+        flex: 1; /* 伸縮の設定 */
+        min-width: 0; /* 最小幅 */
+        max-width: 100%; /* 最大幅 */
+        width: auto; /* 横幅 */
+        height: auto; /* 高さ */
+        min-height: 56px; /* 最小高さ */
+        padding-right: 0;
+    }
+
+    .shortcut-icon {
+        width: 46px; /* 横幅 */
+        min-width: 46px; /* 最小幅 */
+        height: 46px; /* 高さ */
+    }
+
+    .shortcut span.text,
+    .sidebar:hover .shortcut span.text {
+        display: block; /* 表示方式 */
+        flex: 1; /* 伸縮の設定 */
+        min-width: 0; /* 最小幅 */
+        padding: 0 4px 0 0; /* 内側の余白 */
+        overflow: hidden; /* はみ出しの扱い */
+        text-overflow: ellipsis; /* はみ出した文字の処理 */
+        white-space: nowrap; /* 空白・折り返しの扱い */
+        font-size: 14px; /* 文字サイズ */
+    }
+
+    .shortcut-controls,
+    .sidebar:hover .shortcut-row:hover .shortcut-controls {
+        position: static; /* 配置方式 */
+        display: flex; /* 表示方式 */
+        flex-shrink: 0; /* 縮小率 */
+        align-items: center; /* 交差軸方向の配置 */
+        gap: 3px; /* 要素間の間隔 */
+        padding: 0 6px 0 2px; /* 内側の余白 */
+        transform: none; /* 位置・拡大率などの変換 */
+        opacity: 1; /* 透明度 */
+        pointer-events: auto; /* ポインター操作の可否 */
+    }
+
+    .ctrl-btn {
+        width: 32px; /* 横幅 */
+        height: 36px; /* 高さ */
+        border-radius: 10px; /* 角の丸み */
+        font-size: 12px; /* 文字サイズ */
+        flex-shrink: 0; /* 縮小率 */
+    }
+}

@@ -1,0 +1,79 @@
+/* 携帯版上部バー・検索欄。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    .favorites-bar {
+        position: sticky; /* 配置方式 */
+        top: 0; /* 上端からの位置 */
+        left: 0; /* 左端からの位置 */
+        right: 0; /* 右端からの位置 */
+        z-index: 300; /* 重なり順 */
+        display: flex; /* 表示方式 */
+        flex-direction: column; /* フレックスの並び方向 */
+        flex-wrap: nowrap;
+        align-items: stretch; /* 交差軸方向の配置 */
+        gap: 0; /* 要素間の間隔 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        min-height: 0; /* 最小高さ */
+        margin: 0; /* 外側の余白 */
+        padding: 0 10px; /* 内側の余白 */
+        box-shadow: 0 2px 8px var(--shadow-color); /* 影 */
+    }
+
+    .mobile-header-row {
+        display: flex; /* 表示方式 */
+        align-items: center; /* 交差軸方向の配置 */
+        justify-content: space-between; /* 主軸方向の配置 */
+        gap: 6px; /* 要素間の間隔 */
+        min-height: 56px; /* 最小高さ */
+        padding: 6px 0; /* 内側の余白 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+    }
+
+    .mobile-brand {
+        display: inline-block; /* 表示方式 */
+        color: var(--logo-r); /* 文字色 */
+        text-decoration: none;
+        font-weight: 800; /* 文字の太さ */
+        font-size: 16px; /* 文字サイズ */
+        letter-spacing: -.03em;
+        flex: 0 0 auto; /* 伸縮の設定 */
+        white-space: nowrap; /* 空白・折り返しの扱い */
+    }
+
+    #header-search-form {
+        display: block; /* 表示方式 */
+        flex: 1 1 auto; /* 伸縮の設定 */
+        min-width: 0; /* 最小幅 */
+        max-width: 100%; /* 最大幅 */
+        margin: 0; /* 外側の余白 */
+        overflow: hidden; /* はみ出しの扱い */
+    }
+
+    #header-search-form .search-box {
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        min-height: 38px; /* 最小高さ */
+        padding: 4px 10px; /* 内側の余白 */
+        margin: 0; /* 外側の余白 */
+        border-radius: 19px; /* 角の丸み */
+        overflow: hidden; /* はみ出しの扱い */
+    }
+
+    #header-search-form .search-icon {
+        font-size: 14px; /* 文字サイズ */
+        margin-right: 6px;
+        flex: 0 0 auto; /* 伸縮の設定 */
+    }
+
+    #header-search-form .search-input {
+        flex: 1 1 0%; /* 伸縮の設定 */
+        width: 0; /* 横幅 */
+        min-width: 0; /* 最小幅 */
+        font-size: 16px; /* 文字サイズ */
+        text-overflow: ellipsis; /* はみ出した文字の処理 */
+    }
+}

@@ -1,0 +1,17 @@
+/* 幅330px以下の調整。読み込み順は index.html を参照。 */
+/* 11. 超小型スマートフォン（幅330px以下：ボタンを1列にして見切れゼロに） */
+@media (max-width: 330px) {
+    .left-tools-group,
+    .right-tools {
+        grid-template-columns: minmax(0, 1fr); /* グリッドの列構成 */
+    }
+
+    .mobile-brand {
+        font-size: 13px; /* 文字サイズ */
+    }
+
+    .mobile-menu-toggle {
+        padding: 5px 7px; /* 内側の余白 */
+        font-size: 11px; /* 文字サイズ */
+    }
+}

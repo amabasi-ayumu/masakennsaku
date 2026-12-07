@@ -1,0 +1,33 @@
+/* 操作ボタン */
+.btn {
+  display: inline-flex; /* 表示方式 */
+  align-items: center; /* 交差軸方向の配置 */
+  justify-content: center; /* 主軸方向の配置 */
+  gap: 5px; /* 要素間の間隔 */
+  padding: 8px 14px; /* 内側の余白 */
+  border-radius: 10px; /* 角の丸み */
+  border: 1px solid var(--border); /* 枠線 */
+  background: var(--sub-bg); /* 背景 */
+  color: var(--text); /* 文字色 */
+  font: inherit;
+  font-size: 13px; /* 文字サイズ */
+  font-weight: 700; /* 文字の太さ */
+  cursor: pointer; /* マウスポインター */
+  white-space: nowrap; /* 空白・折り返しの扱い */
+}
+.btn:hover { filter: brightness(0.96); }
+.btn-primary {
+  background: var(--accent); /* 背景 */
+  border-color: var(--accent);
+  color: #fff; /* 文字色 */
+}
+[data-theme="dark"] .btn-primary { color: #17181b; }
+.btn-danger {
+  color: var(--danger); /* 文字色 */
+  border-color: var(--border);
+}
+.btn-sm {
+  padding: 5px 9px; /* 内側の余白 */
+  font-size: 12px; /* 文字サイズ */
+  border-radius: 8px; /* 角の丸み */
+}

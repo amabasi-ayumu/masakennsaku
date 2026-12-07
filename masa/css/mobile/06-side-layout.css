@@ -1,0 +1,57 @@
+/* 携帯版左右エリアと見出し。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    .left-launcher, .sidebar {
+        position: static; /* 配置方式 */
+        width: 100%; /* 横幅 */
+        min-width: 0; /* 最小幅 */
+        max-width: 680px; /* 最大幅 */
+        height: auto; /* 高さ */
+        min-height: 0; /* 最小高さ */
+        padding: 0 16px; /* 内側の余白 */
+        margin: 0 auto 24px; /* 外側の余白 */
+        display: flex; /* 表示方式 */
+        flex-direction: column; /* フレックスの並び方向 */
+        align-items: stretch; /* 交差軸方向の配置 */
+        overflow: visible; /* はみ出しの扱い */
+        background: transparent; /* 背景 */
+        border: none; /* 枠線 */
+        border-radius: 0; /* 角の丸み */
+        box-shadow: none; /* 影 */
+        z-index: auto; /* 重なり順 */
+        scroll-margin-top: 72px; /* スクロール移動時の上部余白 */
+    }
+
+        .left-launcher:hover, .sidebar:hover {
+            width: 100%; /* 横幅 */
+            max-width: 680px; /* 最大幅 */
+            box-shadow: none; /* 影 */
+            overflow: visible; /* はみ出しの扱い */
+        }
+
+    .left-launcher {
+        order: 2; /* フレックス内の表示順 */
+    }
+
+    .sidebar {
+        order: 3; /* フレックス内の表示順 */
+    }
+
+    .mobile-section-title {
+        display: flex; /* 表示方式 */
+        justify-content: space-between; /* 主軸方向の配置 */
+        align-items: baseline; /* 交差軸方向の配置 */
+        gap: 8px; /* 要素間の間隔 */
+        margin: 0 0 12px; /* 外側の余白 */
+        padding: 0 3px; /* 内側の余白 */
+        font-size: 18px; /* 文字サイズ */
+        color: var(--text-color); /* 文字色 */
+        min-width: 0; /* 最小幅 */
+    }
+
+        .mobile-section-title span {
+            font-size: 12px; /* 文字サイズ */
+            font-weight: 400; /* 文字の太さ */
+            color: var(--icon-color); /* 文字色 */
+            flex-shrink: 0; /* 縮小率 */
+        }
+}

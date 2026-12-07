@@ -1,0 +1,74 @@
+/* フォルダー見出し・ピン留め。読み込み順は index.html を参照。 */
+.folder-title {
+    padding: 0 10px 10px 10px; /* 内側の余白 */
+    font-size: 13px; /* 文字サイズ */
+    font-weight: bold; /* 文字の太さ */
+    color: var(--text-color); /* 文字色 */
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 5px;
+    text-align: center; /* 文字の揃え方 */
+    word-break: break-word;
+}
+
+.folder-title-inner {
+    display: flex; /* 表示方式 */
+    justify-content: center; /* 主軸方向の配置 */
+    align-items: center; /* 交差軸方向の配置 */
+    width: 100%; /* 横幅 */
+}
+
+.folder-col:hover .folder-title, .folder-col.pinned .folder-title {
+    text-align: left; /* 文字の揃え方 */
+    padding: 0 15px 10px 15px; /* 内側の余白 */
+}
+
+.folder-col:hover .folder-title-inner, .folder-col.pinned .folder-title-inner {
+    justify-content: space-between; /* 主軸方向の配置 */
+}
+
+.folder-title .title-text {
+    display: none; /* 表示方式 */
+}
+
+.folder-col:hover .folder-title .title-text {
+    display: inline; /* 表示方式 */
+}
+
+.folder-col.pinned {
+    width: auto; /* 横幅 */
+    min-width: 220px; /* 最小幅 */
+    max-width: 320px; /* 最大幅 */
+    background-color: rgba(0, 0, 0, 0.02); /* 背景色 */
+}
+
+    .folder-col.pinned .folder-title .title-text {
+        display: inline; /* 表示方式 */
+    }
+
+    .folder-col.pinned .dock-btn {
+        justify-content: flex-start; /* 主軸方向の配置 */
+    }
+
+        .folder-col.pinned .dock-btn span.text {
+            display: inline-block; /* 表示方式 */
+        }
+
+.pin-btn {
+    background: transparent; /* 背景 */
+    border: none; /* 枠線 */
+    cursor: pointer; /* マウスポインター */
+    font-size: 14px; /* 文字サイズ */
+    display: none; /* 表示方式 */
+    margin-left: 5px;
+    opacity: 0.6; /* 透明度 */
+    transition: opacity 0.2s, transform 0.2s; /* 状態変化のアニメーション */
+}
+
+    .pin-btn:hover {
+        opacity: 1; /* 透明度 */
+        transform: scale(1.2); /* 位置・拡大率などの変換 */
+    }
+
+.folder-col:hover .pin-btn, .folder-col.pinned .pin-btn {
+    display: inline-block; /* 表示方式 */
+}

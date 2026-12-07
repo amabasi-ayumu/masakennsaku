@@ -1,0 +1,66 @@
+/* 右ショートカットのリンク・アイコン・文字。読み込み順は index.html を参照。 */
+.shortcut {
+    position: relative; /* 配置方式 */
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    justify-content: flex-start; /* 主軸方向の配置 */
+    width: 100%; /* 横幅 */
+    height: 44px; /* 高さ */
+    text-decoration: none;
+    background-color: transparent; /* 背景色 */
+    border: none; /* 枠線 */
+    cursor: pointer; /* マウスポインター */
+    transition: background-color 0.15s; /* 状態変化のアニメーション */
+    color: var(--text-color); /* 文字色 */
+    font-size: 14px; /* 文字サイズ */
+    white-space: nowrap; /* 空白・折り返しの扱い */
+    overflow: hidden; /* はみ出しの扱い */
+    flex-shrink: 0; /* 縮小率 */
+    padding: 0; /* 内側の余白 */
+    text-align: left; /* 文字の揃え方 */
+    box-sizing: border-box; /* 幅・高さの計算方法 */
+}
+
+    .shortcut:hover {
+        background-color: var(--hover-bg); /* 背景色 */
+    }
+
+.shortcut-icon {
+    width: 60px; /* 横幅 */
+    height: 44px; /* 高さ */
+    display: flex; /* 表示方式 */
+    justify-content: center; /* 主軸方向の配置 */
+    align-items: center; /* 交差軸方向の配置 */
+    flex-shrink: 0; /* 縮小率 */
+    font-size: 18px; /* 文字サイズ */
+    color: var(--icon-color); /* 文字色 */
+}
+
+    .shortcut-icon img {
+        width: 24px; /* 横幅 */
+        height: 24px; /* 高さ */
+        border-radius: 50%; /* 角の丸み */
+        object-fit: contain; /* 画像の収め方 */
+    }
+
+.shortcut-custom-glyph {
+    font-size: 18px; /* 文字サイズ */
+    line-height: 1; /* 行の高さ */
+    color: var(--text-color); /* 文字色 */
+    user-select: none;
+}
+
+.icon-wrapper .shortcut-custom-glyph {
+    font-size: 16px; /* 文字サイズ */
+}
+
+.shortcut span.text {
+    display: none; /* 表示方式 */
+    padding-right: 108px;
+    overflow: hidden; /* はみ出しの扱い */
+    text-overflow: ellipsis; /* はみ出した文字の処理 */
+}
+
+.sidebar:hover .shortcut span.text {
+    display: inline; /* 表示方式 */
+}

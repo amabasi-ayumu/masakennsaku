@@ -1,0 +1,68 @@
+/* 幅380px以下の調整。読み込み順は index.html を参照。 */
+/* 10. 小型スマートフォン（幅380px以下） */
+@media (max-width: 380px) {
+    .favorites-bar {
+        padding: 0 8px; /* 内側の余白 */
+    }
+
+    .container,
+    .left-launcher,
+    .sidebar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mobile-header-row {
+        gap: 4px; /* 要素間の間隔 */
+    }
+
+    .mobile-brand {
+        font-size: 14px; /* 文字サイズ */
+    }
+
+    #header-search-form .search-box {
+        padding: 4px 8px; /* 内側の余白 */
+    }
+
+    #header-search-form .search-icon {
+        margin-right: 4px;
+        font-size: 13px; /* 文字サイズ */
+    }
+
+    .nine-dots {
+        padding: 9px; /* 内側の余白 */
+    }
+
+    .mobile-menu-toggle {
+        padding: 6px 8px; /* 内側の余白 */
+        font-size: 12px; /* 文字サイズ */
+    }
+
+    .left-tools-group,
+    .right-tools {
+        gap: 6px; /* 要素間の間隔 */
+    }
+
+    .left-tools-group .action-btn,
+    .right-tools .action-btn,
+    .right-tools .theme-btn {
+        min-height: 40px; /* 最小高さ */
+        padding: 6px 6px; /* 内側の余白 */
+        font-size: 12px; /* 文字サイズ */
+    }
+
+    .logo {
+        font-size: 28px; /* 文字サイズ */
+    }
+
+    .ctrl-btn {
+        width: 28px; /* 横幅 */
+        height: 34px; /* 高さ */
+        font-size: 11px; /* 文字サイズ */
+    }
+
+    .shortcut-icon {
+        width: 40px; /* 横幅 */
+        min-width: 40px; /* 最小幅 */
+    }
+}

@@ -1,0 +1,30 @@
+/* 翻訳フォーム。読み込み順は index.html を参照。 */
+.translate-box {
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    border: 1px solid var(--border-color); /* 枠線 */
+    border-radius: 16px; /* 角の丸み */
+    padding: 4px 12px; /* 内側の余白 */
+    background-color: var(--bg-color); /* 背景色 */
+    margin-right: 5px;
+    transition: border-color 0.2s, box-shadow 0.2s; /* 状態変化のアニメーション */
+}
+
+    .translate-box:focus-within {
+        border-color: var(--logo-b);
+        box-shadow: 0 0 0 1px var(--logo-b); /* 影 */
+    }
+
+.translate-input {
+    border: none; /* 枠線 */
+    outline: none; /* 外側の輪郭線 */
+    background: transparent; /* 背景 */
+    color: var(--text-color); /* 文字色 */
+    font-size: 13px; /* 文字サイズ */
+    width: 120px; /* 横幅 */
+    margin-left: 6px;
+}
+
+    .translate-input::placeholder {
+        color: var(--icon-color); /* 文字色 */
+    }

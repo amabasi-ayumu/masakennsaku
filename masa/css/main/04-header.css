@@ -1,0 +1,20 @@
+/* 上部メニューの外枠。読み込み順は index.html を参照。 */
+/* ========================================================================
+   04. 上部メニュー
+   ======================================================================== */
+.favorites-bar {
+    position: fixed; /* 配置方式 */
+    top: 0; /* 上端からの位置 */
+    left: 0; /* 左端からの位置 */
+    right: 0; /* 右端からの位置 */
+    min-height: 45px; /* 最小高さ */
+    background-color: var(--bar-bg); /* 背景色 */
+    border-bottom: 1px solid var(--border-color);
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    padding: 5px 15px; /* 内側の余白 */
+    z-index: 300; /* 重なり順 */
+    gap: 5px; /* 要素間の間隔 */
+    transition: background-color 0.3s; /* 状態変化のアニメーション */
+    flex-wrap: wrap;
+}

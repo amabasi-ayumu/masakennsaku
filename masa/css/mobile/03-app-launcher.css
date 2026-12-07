@@ -1,0 +1,25 @@
+/* 携帯版Googleアプリメニュー。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    /* 携帯版：9つのドット（Googleアプリ一覧）ボタンを常時表示 */
+    .app-launcher-container {
+        display: inline-flex; /* 表示方式 */
+        align-items: center; /* 交差軸方向の配置 */
+        justify-content: center; /* 主軸方向の配置 */
+        flex: 0 0 auto; /* 伸縮の設定 */
+        margin: 0; /* 外側の余白 */
+    }
+
+    .nine-dots {
+        width: 16px; /* 横幅 */
+        height: 16px; /* 高さ */
+        padding: 10px; /* 内側の余白 */
+        border: 1px solid var(--border-color); /* 枠線 */
+        border-radius: 12px; /* 角の丸み */
+        background: var(--bg-color); /* 背景 */
+    }
+
+    .app-launcher-menu {
+        top: 58px; /* 上端からの位置 */
+        width: min(296px, calc(100vw - 20px)); /* 横幅 */
+    }
+}

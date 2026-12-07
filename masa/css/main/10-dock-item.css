@@ -1,0 +1,55 @@
+/* 左ランチャーのリンクとアイコン。読み込み順は index.html を参照。 */
+.dock-btn {
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    justify-content: center; /* 主軸方向の配置 */
+    width: 100%; /* 横幅 */
+    height: 40px; /* 高さ */
+    text-decoration: none;
+    background-color: transparent; /* 背景色 */
+    border: none; /* 枠線 */
+    cursor: pointer; /* マウスポインター */
+    transition: background-color 0.15s; /* 状態変化のアニメーション */
+    color: var(--text-color); /* 文字色 */
+    font-size: 13px; /* 文字サイズ */
+    box-sizing: border-box; /* 幅・高さの計算方法 */
+}
+
+.folder-col:hover .dock-btn {
+    justify-content: flex-start; /* 主軸方向の配置 */
+}
+
+.dock-btn:hover {
+    background-color: var(--hover-bg); /* 背景色 */
+}
+
+.icon-wrapper {
+    width: 60px; /* 横幅 */
+    height: 40px; /* 高さ */
+    display: flex; /* 表示方式 */
+    justify-content: center; /* 主軸方向の配置 */
+    align-items: center; /* 交差軸方向の配置 */
+    flex-shrink: 0; /* 縮小率 */
+    font-size: 16px; /* 文字サイズ */
+}
+
+.dock-btn img, .dock-btn svg {
+    width: 20px; /* 横幅 */
+    height: 20px; /* 高さ */
+    border-radius: 50%; /* 角の丸み */
+    object-fit: contain; /* 画像の収め方 */
+}
+
+.dock-btn span.text {
+    display: none; /* 表示方式 */
+    white-space: nowrap; /* 空白・折り返しの扱い */
+    overflow: hidden; /* はみ出しの扱い */
+    text-overflow: ellipsis; /* はみ出した文字の処理 */
+    padding-right: 10px;
+    flex-grow: 1;
+    min-width: 0; /* 最小幅 */
+}
+
+.folder-col:hover .dock-btn span.text {
+    display: inline-block; /* 表示方式 */
+}

@@ -1,0 +1,129 @@
+/* Googleアプリのボタン・吹き出し・一覧。読み込み順は index.html を参照。 */
+/* --- Googleアプリアイコン（9つのドット・PC/携帯共通で常時表示） --- */
+.app-launcher-container {
+    position: relative; /* 配置方式 */
+    display: inline-flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    justify-content: center; /* 主軸方向の配置 */
+    flex: 0 0 auto; /* 伸縮の設定 */
+    margin-left: 2px;
+}
+
+.nine-dots {
+    display: grid; /* 表示方式 */
+    grid-template-columns: repeat(3, 4px); /* グリッドの列構成 */
+    grid-template-rows: repeat(3, 4px);
+    gap: 2px; /* 要素間の間隔 */
+    width: 16px; /* 横幅 */
+    height: 16px; /* 高さ */
+    padding: 10px; /* 内側の余白 */
+    border-radius: 50%; /* 角の丸み */
+    cursor: pointer; /* マウスポインター */
+    transition: background-color 0.2s; /* 状態変化のアニメーション */
+    background: transparent; /* 背景 */
+    border: none; /* 枠線 */
+    box-sizing: content-box; /* 幅・高さの計算方法 */
+}
+
+    .nine-dots:hover,
+    .nine-dots[aria-expanded="true"] {
+        background-color: var(--hover-bg); /* 背景色 */
+    }
+
+    .nine-dots span {
+        width: 4px; /* 横幅 */
+        height: 4px; /* 高さ */
+        background-color: var(--icon-color); /* 背景色 */
+        border-radius: 50%; /* 角の丸み */
+        pointer-events: none; /* ポインター操作の可否 */
+    }
+
+/* アプリ一覧の吹き出しメニュー（PC・携帯共通） */
+.app-launcher-menu {
+    --arrow-left: 140px;
+    display: none; /* 表示方式 */
+    position: fixed; /* 配置方式 */
+    top: 56px; /* 上端からの位置 */
+    right: 12px; /* 右端からの位置 */
+    width: min(290px, calc(100vw - 24px)); /* 横幅 */
+    background-color: var(--menu-bg); /* 背景色 */
+    border: 1px solid var(--border-color); /* 枠線 */
+    border-radius: 14px; /* 角の丸み */
+    box-shadow: 0 6px 20px var(--shadow-color); /* 影 */
+    padding: 14px; /* 内側の余白 */
+    z-index: 450; /* 重なり順 */
+    box-sizing: border-box; /* 幅・高さの計算方法 */
+}
+
+    .app-launcher-menu.is-open {
+        display: block; /* 表示方式 */
+    }
+
+    .app-launcher-menu::before {
+        content: '';
+        position: absolute; /* 配置方式 */
+        top: -10px; /* 上端からの位置 */
+        left: calc(var(--arrow-left) - 10px); /* 左端からの位置 */
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid var(--border-color);
+    }
+
+    .app-launcher-menu::after {
+        content: '';
+        position: absolute; /* 配置方式 */
+        top: -9px; /* 上端からの位置 */
+        left: calc(var(--arrow-left) - 9px); /* 左端からの位置 */
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
+        border-bottom: 9px solid var(--menu-bg);
+    }
+
+.app-grid {
+    display: grid; /* 表示方式 */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* グリッドの列構成 */
+    gap: 10px 6px; /* 要素間の間隔 */
+}
+
+.app-item {
+    display: flex; /* 表示方式 */
+    flex-direction: column; /* フレックスの並び方向 */
+    align-items: center; /* 交差軸方向の配置 */
+    text-decoration: none;
+    color: var(--text-color); /* 文字色 */
+    font-size: 12px; /* 文字サイズ */
+    padding: 8px 4px; /* 内側の余白 */
+    border-radius: 10px; /* 角の丸み */
+    transition: background-color 0.2s; /* 状態変化のアニメーション */
+    min-width: 0; /* 最小幅 */
+}
+
+    .app-item:hover {
+        background-color: var(--hover-bg); /* 背景色 */
+    }
+
+    .app-item img {
+        width: 34px; /* 横幅 */
+        height: 34px; /* 高さ */
+        margin-bottom: 6px;
+        border-radius: 8px; /* 角の丸み */
+        object-fit: contain; /* 画像の収め方 */
+    }
+
+    .app-item .app-custom-glyph {
+        width: 34px; /* 横幅 */
+        height: 34px; /* 高さ */
+        margin-bottom: 6px;
+        display: flex; /* 表示方式 */
+        align-items: center; /* 交差軸方向の配置 */
+        justify-content: center; /* 主軸方向の配置 */
+        font-size: 24px; /* 文字サイズ */
+        line-height: 1; /* 行の高さ */
+    }
+
+    .app-item span.app-label {
+        max-width: 100%; /* 最大幅 */
+        overflow: hidden; /* はみ出しの扱い */
+        text-overflow: ellipsis; /* はみ出した文字の処理 */
+        white-space: nowrap; /* 空白・折り返しの扱い */
+    }

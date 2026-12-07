@@ -1,0 +1,44 @@
+/* 別窓全体・上部バー */
+* { box-sizing: border-box; }
+body {
+  margin: 0; /* 外側の余白 */
+  font-family: 'Segoe UI', Meiryo, sans-serif; /* 使用フォント */
+  background: var(--bg); /* 背景 */
+  color: var(--text); /* 文字色 */
+  line-height: 1.5; /* 行の高さ */
+}
+header.topbar {
+  position: sticky; /* 配置方式 */
+  top: 0; /* 上端からの位置 */
+  z-index: 20; /* 重なり順 */
+  background: var(--card); /* 背景 */
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px; /* 内側の余白 */
+  display: flex; /* 表示方式 */
+  align-items: center; /* 交差軸方向の配置 */
+  justify-content: space-between; /* 主軸方向の配置 */
+  gap: 12px; /* 要素間の間隔 */
+  flex-wrap: wrap;
+}
+.topbar-title {
+  display: flex; /* 表示方式 */
+  align-items: center; /* 交差軸方向の配置 */
+  gap: 10px; /* 要素間の間隔 */
+  font-size: 18px; /* 文字サイズ */
+  font-weight: 700; /* 文字の太さ */
+}
+.topbar-actions {
+  display: flex; /* 表示方式 */
+  align-items: center; /* 交差軸方向の配置 */
+  gap: 8px; /* 要素間の間隔 */
+  flex-wrap: wrap;
+}
+.status-badge {
+  font-size: 12px; /* 文字サイズ */
+  padding: 4px 10px; /* 内側の余白 */
+  border-radius: 999px; /* 角の丸み */
+  background: var(--sub-bg); /* 背景 */
+  color: var(--success); /* 文字色 */
+  border: 1px solid var(--border); /* 枠線 */
+  font-weight: 700; /* 文字の太さ */
+}

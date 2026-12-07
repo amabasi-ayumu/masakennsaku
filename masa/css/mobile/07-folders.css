@@ -1,0 +1,120 @@
+/* 携帯版フォルダー展開とリンク。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    .launcher-content {
+        display: flex; /* 表示方式 */
+        flex-direction: column; /* フレックスの並び方向 */
+        gap: 10px; /* 要素間の間隔 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        height: auto; /* 高さ */
+        min-height: 0; /* 最小高さ */
+        overflow: visible; /* はみ出しの扱い */
+    }
+
+    .folder-col,
+    .folder-col:hover,
+    .folder-col.pinned {
+        display: flex; /* 表示方式 */
+        flex-direction: column; /* フレックスの並び方向 */
+        width: 100%; /* 横幅 */
+        min-width: 0; /* 最小幅 */
+        max-width: 100%; /* 最大幅 */
+        height: auto; /* 高さ */
+        padding: 0; /* 内側の余白 */
+        border: 1px solid var(--border-color); /* 枠線 */
+        border-radius: 14px; /* 角の丸み */
+        background: var(--bar-bg); /* 背景 */
+        overflow: hidden; /* はみ出しの扱い */
+        transition: none; /* 状態変化のアニメーション */
+    }
+
+        .folder-title,
+        .folder-col:hover .folder-title,
+        .folder-col.pinned .folder-title {
+            margin: 0; /* 外側の余白 */
+            padding: 0; /* 内側の余白 */
+            border-bottom: 0;
+            text-align: left; /* 文字の揃え方 */
+            width: 100%; /* 横幅 */
+            max-width: 100%; /* 最大幅 */
+        }
+
+        .folder-title-inner,
+        .folder-col:hover .folder-title-inner,
+        .folder-col.pinned .folder-title-inner {
+            justify-content: space-between; /* 主軸方向の配置 */
+            gap: 12px; /* 要素間の間隔 */
+            min-height: 52px; /* 最小高さ */
+            padding: 8px 14px; /* 内側の余白 */
+            width: 100%; /* 横幅 */
+            max-width: 100%; /* 最大幅 */
+            min-width: 0; /* 最小幅 */
+        }
+
+            .folder-title-inner > span {
+                min-width: 0; /* 最小幅 */
+                overflow-wrap: break-word;
+            }
+
+        .folder-title .title-text,
+        .folder-col:hover .folder-title .title-text {
+            display: inline; /* 表示方式 */
+        }
+
+    .folder-expand-btn {
+        display: inline-flex; /* 表示方式 */
+        align-items: center; /* 交差軸方向の配置 */
+        justify-content: center; /* 主軸方向の配置 */
+        min-width: 60px; /* 最小幅 */
+        min-height: 36px; /* 最小高さ */
+        padding: 4px 10px; /* 内側の余白 */
+        border: 1px solid var(--border-color); /* 枠線 */
+        border-radius: 10px; /* 角の丸み */
+        color: var(--text-color); /* 文字色 */
+        background: var(--bg-color); /* 背景 */
+        font-size: 13px; /* 文字サイズ */
+        font-weight: 700; /* 文字の太さ */
+        cursor: pointer; /* マウスポインター */
+        flex-shrink: 0; /* 縮小率 */
+    }
+
+    .pin-btn, .folder-col:hover .pin-btn, .folder-col.pinned .pin-btn {
+        display: none; /* 表示方式 */
+    }
+
+    .folder-col .dock-btn {
+        display: none; /* 表示方式 */
+    }
+
+    .folder-col.mobile-expanded .dock-btn {
+        display: flex; /* 表示方式 */
+        justify-content: flex-start; /* 主軸方向の配置 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        min-height: 48px; /* 最小高さ */
+        height: auto; /* 高さ */
+        padding: 3px 0; /* 内側の余白 */
+        border-top: 1px solid var(--border-color);
+    }
+
+    .folder-col.mobile-expanded .folder-title {
+        border-bottom: 0;
+    }
+
+    .folder-col .dock-btn span.text,
+    .folder-col.pinned .dock-btn span.text {
+        display: inline-block; /* 表示方式 */
+        min-width: 0; /* 最小幅 */
+        white-space: normal; /* 空白・折り返しの扱い */
+        overflow-wrap: break-word;
+        font-size: 14px; /* 文字サイズ */
+    }
+
+    .icon-wrapper {
+        width: 52px; /* 横幅 */
+        min-width: 52px; /* 最小幅 */
+        height: 44px; /* 高さ */
+    }
+}

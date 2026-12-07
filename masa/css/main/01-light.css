@@ -1,0 +1,19 @@
+/* ライトテーマの色変数。読み込み順は index.html を参照。 */
+/* 01. 明るいテーマの共通色 */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #3c4043;
+    --bar-bg: #f8f9fa;
+    --border-color: #dfe1e5;
+    --hover-bg: #f1f3f4;
+    --icon-bg: #ffffff;
+    --btn-bg: #f8f9fa;
+    --menu-bg: #ffffff;
+    --shadow-color: rgba(0,0,0,0.15);
+    --search-shadow: rgba(32, 33, 36, 0.28);
+    --icon-color: #9aa0a6;
+    --logo-b: #4285f4;
+    --logo-r: #ea4335;
+    --logo-y: #fbbc05;
+    --logo-g: #34a853;
+}

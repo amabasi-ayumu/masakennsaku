@@ -1,0 +1,55 @@
+/* 検索欄と検索ボタン。読み込み順は index.html を参照。 */
+.search-box {
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    border: 1px solid var(--border-color); /* 枠線 */
+    border-radius: 24px; /* 角の丸み */
+    padding: 10px 20px; /* 内側の余白 */
+    margin: 0 auto 30px auto; /* 外側の余白 */
+    width: 80%; /* 横幅 */
+    max-width: 580px; /* 最大幅 */
+    transition: box-shadow 0.2s, background-color 0.3s; /* 状態変化のアニメーション */
+    background-color: var(--bg-color); /* 背景色 */
+}
+
+    .search-box:hover, .search-box:focus-within {
+        box-shadow: 0 1px 6px var(--search-shadow); /* 影 */
+        border-color: transparent;
+    }
+
+.search-icon {
+    color: var(--icon-color); /* 文字色 */
+    margin-right: 10px;
+    font-size: 18px; /* 文字サイズ */
+}
+
+.search-input {
+    border: none; /* 枠線 */
+    outline: none; /* 外側の輪郭線 */
+    width: 100%; /* 横幅 */
+    font-size: 16px; /* 文字サイズ */
+    background-color: transparent; /* 背景色 */
+    color: var(--text-color); /* 文字色 */
+}
+
+    .search-input::placeholder {
+        color: var(--icon-color); /* 文字色 */
+    }
+
+.buttons button {
+    background-color: var(--btn-bg); /* 背景色 */
+    border: 1px solid var(--btn-bg); /* 枠線 */
+    border-radius: 4px; /* 角の丸み */
+    color: var(--text-color); /* 文字色 */
+    font-size: 14px; /* 文字サイズ */
+    margin: 0 5px; /* 外側の余白 */
+    padding: 10px 20px; /* 内側の余白 */
+    cursor: pointer; /* マウスポインター */
+    transition: background-color 0.2s; /* 状態変化のアニメーション */
+}
+
+    .buttons button:hover {
+        background-color: var(--hover-bg); /* 背景色 */
+        border: 1px solid var(--border-color); /* 枠線 */
+        color: var(--text-color); /* 文字色 */
+    }

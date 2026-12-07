@@ -1,0 +1,51 @@
+/* 右ショートカット操作ボタン。読み込み順は index.html を参照。 */
+.shortcut-controls {
+    position: absolute; /* 配置方式 */
+    right: 10px; /* 右端からの位置 */
+    top: 50%; /* 上端からの位置 */
+    transform: translateY(-50%); /* 位置・拡大率などの変換 */
+    display: flex; /* 表示方式 */
+    align-items: center; /* 交差軸方向の配置 */
+    gap: 3px; /* 要素間の間隔 */
+    opacity: 0; /* 透明度 */
+    pointer-events: none; /* ポインター操作の可否 */
+    transition: opacity 0.2s; /* 状態変化のアニメーション */
+}
+
+.sidebar:hover .shortcut:hover .shortcut-controls {
+    opacity: 1; /* 透明度 */
+    pointer-events: auto; /* ポインター操作の可否 */
+}
+
+.ctrl-btn {
+    width: 22px; /* 横幅 */
+    height: 22px; /* 高さ */
+    background-color: var(--bg-color); /* 背景色 */
+    color: var(--text-color); /* 文字色 */
+    border: 1px solid var(--border-color); /* 枠線 */
+    border-radius: 50%; /* 角の丸み */
+    display: flex; /* 表示方式 */
+    justify-content: center; /* 主軸方向の配置 */
+    align-items: center; /* 交差軸方向の配置 */
+    font-size: 9px; /* 文字サイズ */
+    font-weight: bold; /* 文字の太さ */
+    cursor: pointer; /* マウスポインター */
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s; /* 状態変化のアニメーション */
+}
+
+    .ctrl-btn:hover {
+        background-color: var(--hover-bg); /* 背景色 */
+        border-color: var(--logo-b);
+        color: var(--logo-b); /* 文字色 */
+    }
+
+    .ctrl-btn.del-btn:hover {
+        background-color: var(--logo-r); /* 背景色 */
+        border-color: var(--logo-r);
+        color: white; /* 文字色 */
+    }
+
+    .ctrl-btn.disabled {
+        visibility: hidden;
+        pointer-events: none; /* ポインター操作の可否 */
+    }

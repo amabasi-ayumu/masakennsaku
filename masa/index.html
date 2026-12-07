@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!--
+    ページの表示場所（上部メニュー／左ランチャー／中央検索／右ショートカット）を定義します。
+    各要素の id は JavaScript から参照されるため、変更する場合は JS 側も確認してください。
+    スマホ幅では上部管理メニューが折りたたまれ、検索→フォルダー→ショートカットの順に表示します。
+-->
+<head>
+    <!-- 01. ページ設定：文字コード・表示幅・ページ名 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天橋 歩の検索</title>
+    <link rel="icon" href="amabasi.ico" type="image/x-icon">
+
+    <!-- 共通CSS → 携帯用上書きの順で読み込む。順番を変えると見た目が変わる場合がある。 -->
+    <link rel="stylesheet" href="css/main/01-light.css">
+    <link rel="stylesheet" href="css/main/02-dark.css">
+    <link rel="stylesheet" href="css/main/03-body.css">
+    <link rel="stylesheet" href="css/main/04-header.css">
+    <link rel="stylesheet" href="css/main/05-translate.css">
+    <link rel="stylesheet" href="css/main/06-action-buttons.css">
+    <link rel="stylesheet" href="css/main/07-app-launcher.css">
+    <link rel="stylesheet" href="css/main/08-left-layout.css">
+    <link rel="stylesheet" href="css/main/09-folder-title-pin.css">
+    <link rel="stylesheet" href="css/main/10-dock-item.css">
+    <link rel="stylesheet" href="css/main/11-right-layout.css">
+    <link rel="stylesheet" href="css/main/12-shortcut-item.css">
+    <link rel="stylesheet" href="css/main/13-shortcut-controls.css">
+    <link rel="stylesheet" href="css/main/14-search-logo.css">
+    <link rel="stylesheet" href="css/main/15-search-form.css">
+    <link rel="stylesheet" href="css/main/16-common.css">
+    <link rel="stylesheet" href="css/main/17-desktop-order.css">
+    <link rel="stylesheet" href="css/main/18-shortcut-row.css">
+    <link rel="stylesheet" href="css/mobile/01-layout.css">
+    <link rel="stylesheet" href="css/mobile/02-header.css">
+    <link rel="stylesheet" href="css/mobile/03-app-launcher.css">
+    <link rel="stylesheet" href="css/mobile/04-menu.css">
+    <link rel="stylesheet" href="css/mobile/05-search.css">
+    <link rel="stylesheet" href="css/mobile/06-side-layout.css">
+    <link rel="stylesheet" href="css/mobile/07-folders.css">
+    <link rel="stylesheet" href="css/mobile/08-shortcuts.css">
+    <link rel="stylesheet" href="css/mobile/09-navigation.css">
+    <link rel="stylesheet" href="css/mobile/10-small.css">
+    <link rel="stylesheet" href="css/mobile/11-extra-small.css">
+    <link rel="stylesheet" href="css/mobile/12-reduced-motion.css">
+</head>
+<body>
+<!-- ============================================================
+     04. 上部メニュー：翻訳・フォルダー管理・保存／読込・テーマ変更
+     ============================================================ -->
+    <header class="favorites-bar">
+        <!-- 04-0. 上段バー（PCでは横並び統合・スマホでは常に表示） -->
+        <div class="mobile-header-row">
+            <a class="mobile-brand" href="#search-section">あまけん</a>
+            <form id="header-search-form">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" name="q" class="search-input" placeholder="天橋 歩の検索" required autocomplete="off">
+                </div>
+            </form>
+
+            <!-- Googleアプリランチャー（PCでは「リセット」の隣、スマホでは検索欄の隣に常時表示） -->
+            <div class="app-launcher-container">
+                <button type="button" class="nine-dots" id="app-launcher-btn" title="Googleアプリ一覧" aria-label="Googleアプリ一覧" aria-expanded="false" aria-controls="app-launcher-menu">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle"
+                    aria-expanded="false" aria-controls="mobile-action-panel">
+                ☰ メニュー
+            </button>
+        </div>
+
+        <!-- 操作ボタン群 -->
+        <div class="header-controls" id="mobile-action-panel">
+            <!-- 04-1. 翻訳フォーム -->
+            <form id="translate-form" class="translate-box">
+                <span class="translate-symbol">🌐</span>
+                <input type="text" name="text" class="translate-input" placeholder="Google翻訳..." required>
+            </form>
+
+            <span class="mobile-menu-group-label">フォルダー（左側）の管理</span>
+            <!-- 04-2〜04-4. 左ランチャー用操作ボタン群 -->
+            <div class="left-tools-group">
+                <button type="button" class="action-btn folder-select-action" id="select-html-folder-btn">📁 HTMLフォルダー</button>
+                <button type="button" id="restore-folder-btn" class="action-btn folder-restore-action" hidden>🔄 フォルダを許可して復元</button>
+
+                <input type="file" id="html-files-fallback-input" accept=".html,.htm,text/html" multiple hidden>
+                <button type="button" class="action-btn mobile-only-action" id="select-html-files-btn">📄 HTMLファイル選択</button>
+
+                <input type="file" id="url-folder-input" webkitdirectory directory hidden>
+                <button type="button" class="action-btn" id="add-url-btn" title="フォルダー内の .url / .webloc / .json / .csv を一括追加">📁 URLを追加</button>
+
+                <!-- 左ランチャー（フォルダー一覧）のJSON/CSV保存・読み込み -->
+                <button type="button" class="action-btn" id="save-folders-btn">💾 左保存</button>
+                <input type="file" id="import-folders-input" accept=".json,.csv,text/csv,application/json" hidden>
+                <button type="button" class="action-btn" id="load-folders-btn">📂 左読込</button>
+
+                <!-- 左ランチャーの登録情報をリセット -->
+                <button type="button" class="action-btn danger-action" id="clear-favorites-btn">🗑 リセット</button>
+            </div>
+
+            <span class="mobile-menu-group-label">ショートカット（右側）・表示設定</span>
+            <!-- 04-5. 右側の操作エリア -->
+            <div class="right-tools">
+                <button type="button" class="action-btn customize-open-action" id="open-customizer-btn" title="別ウィンドウで総合カスタマイズ画面を開く">⚙ 総合カスタマイズ</button>
+                <button type="button" class="action-btn" id="save-shortcuts-btn">💾 保存</button>
+                <input type="file" id="import-shortcuts-input" accept=".json,.csv,text/csv,application/json" hidden>
+                <button type="button" class="action-btn" id="load-shortcuts-btn">📂 読込</button>
+                <button type="button" class="action-btn" id="add-shortcut-btn">＋ 追加</button>
+                <button type="button" class="theme-btn" id="theme-toggle" title="テーマ切り替え">🌙 テーマ切替</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Googleアプリ一覧の吹き出しメニュー（PC・スマホ共通） -->
+    <div class="app-launcher-menu" id="app-launcher-menu" role="dialog" aria-label="Googleアプリ一覧">
+        <div class="app-grid" id="app-launcher-grid"></div>
+    </div>
+
+<!-- ============================================================
+     05. 左ランチャー：HTMLファイル・URLフォルダーの一覧
+     ============================================================ -->
+<aside class="left-launcher" id="folders-section" aria-label="フォルダー一覧">
+    <h2 class="mobile-section-title">フォルダー <span>HTML・登録URL</span></h2>
+    <div class="launcher-content" id="launcher-content"></div>
+</aside>
+
+<!-- ============================================================
+     06. 中央検索
+     ============================================================ -->
+<main class="container" id="search-section">
+    <h1 class="logo">
+        <span class="red" id="main-logo-text">天橋 歩の検索</span>
+    </h1>
+    <form id="search-form">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" name="q" class="search-input" id="main-search-input" placeholder="天橋 歩の検索" required autocomplete="off">
+        </div>
+        <div class="buttons">
+            <button type="submit" id="main-search-btn">天橋 歩の検索</button>
+        </div>
+    </form>
+</main>
+
+<!-- ============================================================
+     07. 右ショートカット
+     ============================================================ -->
+<aside class="sidebar" id="shortcuts-section" aria-label="ショートカット一覧">
+    <h2 class="mobile-section-title">ショートカット <span>Web・Steamゲーム</span></h2>
+    <div class="shortcuts-container" id="shortcut-list"></div>
+</aside>
+
+<!-- ============================================================
+     08. スマホ専用の下部ナビ
+     ============================================================ -->
+<nav class="mobile-bottom-nav" aria-label="携帯用ナビゲーション">
+    <a href="#search-section"><span aria-hidden="true">🔎</span><span>検索</span></a>
+    <a href="#folders-section"><span aria-hidden="true">📁</span><span>フォルダー</span></a>
+    <a href="#shortcuts-section"><span aria-hidden="true">⭐</span><span>ショートカット</span></a>
+</nav>
+
+    <!-- JSは依存順に実行。通常のscriptを使用し、file://でも開ける構成を維持する。 -->
+    <script src="js/core/01-constants.js"></script>
+    <script src="js/core/02-state.js"></script>
+    <script src="js/core/03-theme.js"></script>
+    <script src="js/validation/01-web-url.js"></script>
+    <script src="js/validation/02-steam-url.js"></script>
+    <script src="js/validation/03-icon.js"></script>
+    <script src="js/validation/04-link.js"></script>
+    <script src="js/core/04-name.js"></script>
+    <script src="js/storage/01-local-json.js"></script>
+    <script src="js/data/01-csv.js"></script>
+    <script src="js/data/02-download.js"></script>
+    <script src="js/storage/02-shortcuts.js"></script>
+    <script src="js/storage/03-folders.js"></script>
+    <script src="js/storage/04-custom-settings.js"></script>
+    <script src="js/ui/01-custom-settings.js"></script>
+    <script src="js/core/05-open-web.js"></script>
+    <script src="js/storage/05-indexeddb.js"></script>
+    <script src="js/folders/01-restore.js"></script>
+    <script src="js/folders/02-html-select.js"></script>
+    <script src="js/folders/03-html-preview.js"></script>
+    <script src="js/folders/04-url-parser.js"></script>
+    <script src="js/folders/05-url-import.js"></script>
+    <script src="js/ui/02-folder-header.js"></script>
+    <script src="js/ui/03-icons.js"></script>
+    <script src="js/folders/06-render.js"></script>
+    <script src="js/folders/07-reset.js"></script>
+    <script src="js/shortcuts/01-render.js"></script>
+    <script src="js/shortcuts/02-edit.js"></script>
+    <script src="js/backup/01-shortcuts.js"></script>
+    <script src="js/backup/02-folders.js"></script>
+    <script src="js/ui/04-app-menu.js"></script>
+    <script src="js/ui/05-theme-button.js"></script>
+    <script src="js/customizer/00-template.generated.js"></script>
+    <script src="js/customizer/01-window.js"></script>
+    <script src="js/customizer/02-preview.js"></script>
+    <script src="js/customizer/03-general.js"></script>
+    <script src="js/customizer/04-shortcuts.js"></script>
+    <script src="js/customizer/05-folders.js"></script>
+    <script src="js/customizer/06-apps.js"></script>
+    <script src="js/customizer/07-backup.js"></script>
+    <script src="js/customizer/08-init.js"></script>
+    <script src="js/events/01-global.js"></script>
+    <script src="js/events/02-search.js"></script>
+    <script src="js/events/03-app-menu.js"></script>
+    <script src="js/events/04-folders.js"></script>
+    <script src="js/events/05-shortcuts.js"></script>
+    <script src="js/events/06-theme.js"></script>
+    <script src="js/events/07-mobile.js"></script>
+    <script src="js/events/08-init.js"></script>
+</body>
+</html>

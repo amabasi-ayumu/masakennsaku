@@ -1,0 +1,12 @@
+/* 右側の行とフォーカス時の操作表示。読み込み順は index.html を参照。 */
+.shortcut-row {
+    position: relative; /* 配置方式 */
+    width: 100%; /* 横幅 */
+    flex-shrink: 0; /* 縮小率 */
+}
+
+.sidebar:hover .shortcut-row:hover .shortcut-controls,
+.sidebar:focus-within .shortcut-row:focus-within .shortcut-controls {
+    opacity: 1; /* 透明度 */
+    pointer-events: auto; /* ポインター操作の可否 */
+}

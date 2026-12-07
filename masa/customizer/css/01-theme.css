@@ -1,0 +1,27 @@
+/* 別窓のライト・ダーク色変数 */
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #202124;
+  --muted: #5f6368;
+  --border: #dadce0;
+  --accent: #1a73e8;
+  --accent-hover: #1557b0;
+  --danger: #d93025;
+  --success: #188038;
+  --input-bg: #ffffff;
+  --sub-bg: #f8f9fa;
+}
+[data-theme="dark"] {
+  --bg: #17181b;
+  --card: #242529;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --border: #3c4043;
+  --accent: #8ab4f8;
+  --accent-hover: #aecbfa;
+  --danger: #f28b82;
+  --success: #81c995;
+  --input-bg: #1c1d21;
+  --sub-bg: #2d2e33;
+}

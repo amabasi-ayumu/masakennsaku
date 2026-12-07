@@ -1,0 +1,56 @@
+/* 携帯版中央検索。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    .container {
+        order: 1; /* フレックス内の表示順 */
+        width: 100%; /* 横幅 */
+        max-width: 680px; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        margin: 0 auto; /* 外側の余白 */
+        padding: 28px 16px 24px; /* 内側の余白 */
+        text-align: center; /* 文字の揃え方 */
+        scroll-margin-top: 70px; /* スクロール移動時の上部余白 */
+    }
+
+    .logo {
+        margin: 0 0 18px; /* 外側の余白 */
+        font-size: clamp(26px, 8.5vw, 56px); /* 文字サイズ */
+        letter-spacing: -1.5px;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+
+    .search-box {
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-width: 0; /* 最小幅 */
+        min-height: 50px; /* 最小高さ */
+        padding: 10px 16px; /* 内側の余白 */
+        margin-bottom: 14px;
+        overflow: hidden; /* はみ出しの扱い */
+    }
+
+    .search-input {
+        flex: 1 1 0%; /* 伸縮の設定 */
+        width: 0; /* 横幅 */
+        min-width: 0; /* 最小幅 */
+        font-size: 16px; /* 文字サイズ */
+    }
+
+    .buttons {
+        display: flex; /* 表示方式 */
+        justify-content: center; /* 主軸方向の配置 */
+        width: 100%; /* 横幅 */
+    }
+
+    .buttons button {
+        min-height: 44px; /* 最小高さ */
+        min-width: 0; /* 最小幅 */
+        width: auto; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        margin: 0; /* 外側の余白 */
+        padding: 10px 24px; /* 内側の余白 */
+        border-radius: 14px; /* 角の丸み */
+        font-size: 14px; /* 文字サイズ */
+        font-weight: 700; /* 文字の太さ */
+    }
+}

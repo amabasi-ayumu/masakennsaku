@@ -1,0 +1,18 @@
+/* ページ全体の配置と基本書式。読み込み順は index.html を参照。 */
+/* 03. ページ全体 */
+body {
+    margin: 0; /* 外側の余白 */
+    padding: 0; /* 内側の余白 */
+    font-family: 'Segoe UI', Meiryo, sans-serif; /* 使用フォント */
+    display: flex; /* 表示方式 */
+    justify-content: center; /* 主軸方向の配置 */
+    align-items: center; /* 交差軸方向の配置 */
+    min-height: 100vh; /* 最小高さ */
+    background-color: var(--bg-color); /* 背景色 */
+    color: var(--text-color); /* 文字色 */
+    padding-left: 60px;
+    padding-right: 60px;
+    padding-top: 60px;
+    box-sizing: border-box; /* 幅・高さの計算方法 */
+    transition: background-color 0.3s, color 0.3s; /* 状態変化のアニメーション */
+}

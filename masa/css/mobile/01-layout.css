@@ -1,0 +1,29 @@
+/* 携帯版のページ基本配置。読み込み順は index.html を参照。 */
+@media (max-width: 900px) {
+    html {
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        overflow-x: hidden; /* 横方向のはみ出し */
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+    }
+
+    body {
+        display: flex; /* 表示方式 */
+        flex-direction: column; /* フレックスの並び方向 */
+        justify-content: flex-start; /* 主軸方向の配置 */
+        align-items: stretch; /* 交差軸方向の配置 */
+        width: 100%; /* 横幅 */
+        max-width: 100%; /* 最大幅 */
+        min-height: 100vh; /* 最小高さ */
+        min-height: 100dvh; /* 最小高さ */
+        margin: 0; /* 外側の余白 */
+        padding: 0 0 calc(88px + env(safe-area-inset-bottom, 0px)) 0; /* 内側の余白 */
+        overflow-x: hidden; /* 横方向のはみ出し */
+        overscroll-behavior-x: none;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box; /* 幅・高さの計算方法 */
+    }
+}
