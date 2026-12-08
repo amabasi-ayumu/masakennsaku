@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- HTML5文書であることをブラウザに宣言します -->
+<html lang="ja">
+<head>
+    <!-- 01. ページ設定：文字コード・表示幅・ページ名 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>総合カスタマイズ - まさ検索</title>
+    <!-- ブラウザのタブやブックマークに表示されるファビコンを指定 -->
+    <link rel="icon" href="amabasi.ico" type="image/x-icon">
+    <!-- 02. JavaScript読込：defer によりHTML解析後に実行 -->
+    <script src="./tepmasasuku.js" defer></script>
+
+    <!-- 03. CSS読込：テーマ・配置・ボタンなどを定義 -->
+    <link rel="stylesheet" href="./tepmasaken.css">
+</head>
+
+    <body>
+
+
+        <header class="topbar">
+            <div class="topbar-title">⚙ 総合カスタマイズ</div>
+            <div class="topbar-actions">
+                <span class="status-badge" id="sync-status">元画面との接続を確認中</span>
+                <button type="button" class="btn btn-primary" id="save-all-btn">✔ 変更を確定・反映</button>
+                <button type="button" class="btn" id="close-win-btn">閉じる</button>
+            </div>
+        </header>
+
+        <nav class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="general">🎨 基本・テーマ</button>
+            <button type="button" class="tab-btn" data-tab="shortcuts">⭐ 右ショートカット</button>
+            <button type="button" class="tab-btn" data-tab="folders">📁 左フォルダー</button>
+            <button type="button" class="tab-btn" data-tab="apps">⋮⋮⋮ Googleアプリ</button>
+            <button type="button" class="tab-btn" data-tab="backup">💾 全体保存・復元</button>
+        </nav>
+
+        <main>
+            <!-- 1. 基本・テーマ -->
+            <section class="panel active" id="panel-general">
+                <div class="card">
+                    <h2>検索ページの基本表示</h2>
+                    <p class="desc">ページタイトル、中央ロゴの文字・色、検索ボックスの案内文を変更できます。</p>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="cfg-site-title">ブラウザーのタブ名（タイトル）</label>
+                            <input type="text" id="cfg-site-title" maxlength="80">
+                        </div>
+                        <div class="field">
+                            <label for="cfg-logo-text">中央ロゴの表示文字</label>
+                            <input type="text" id="cfg-logo-text" maxlength="40">
+                        </div>
+                        <div class="field">
+                            <label for="cfg-logo-color">中央ロゴの色</label>
+                            <select id="cfg-logo-color">
+                                <option value="red">レッド（赤）</option>
+                                <option value="blue">ブルー（青）</option>
+                                <option value="yellow">イエロー（黄）</option>
+                                <option value="green">グリーン（緑）</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="cfg-placeholder">検索ボックスのプレースホルダー</label>
+                            <input type="text" id="cfg-placeholder" maxlength="60">
+                        </div>
+                        <div class="field">
+                            <label for="cfg-btn-text">検索ボタンの文字</label>
+                            <input type="text" id="cfg-btn-text" maxlength="40">
+                        </div>
+                        <div class="field">
+                            <label for="cfg-theme">カラーテーマ</label>
+                            <select id="cfg-theme">
+                                <option value="auto">OSの設定に合わせる（自動）</option>
+                                <option value="light">☀️ 明るいテーマ（ライト）</option>
+                                <option value="dark">🌙 暗いテーマ（ダーク）</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 右ショートカット -->
+            <section class="panel" id="panel-shortcuts">
+                <div class="card">
+                    <h2>右ショートカットの一括編集</h2>
+                    <p class="desc">名前・URL・アイコン（絵文字または画像URL、空欄で自動取得）を自由に編集できます。</p>
+                    <div style="margin-bottom:12px;">
+                        <button type="button" class="btn btn-primary" id="add-sc-row-btn">＋ 新しいショートカットを追加</button>
+                    </div>
+                    <div class="item-list" id="sc-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- 3. 左フォルダー -->
+            <section class="panel" id="panel-folders">
+                <div class="card">
+                    <h2>左ランチャー（フォルダー・URL）の編集</h2>
+                    <p class="desc">フォルダーの作成・名前変更・固定ピン設定、および各フォルダー内のURL・アイコン・並び順を編集できます。</p>
+                    <div style="margin-bottom:12px;">
+                        <button type="button" class="btn btn-primary" id="add-folder-group-btn">📁 新しいフォルダーを作成</button>
+                    </div>
+                    <div id="folder-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- 4. Googleアプリ -->
+            <section class="panel" id="panel-apps">
+                <div class="card">
+                    <h2>Googleアプリ一覧（9つのドット）の編集</h2>
+                    <p class="desc">上部バーの「⋮⋮⋮」ボタンを押したときに表示されるアプリ一覧をカスタマイズできます。</p>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                        <button type="button" class="btn btn-primary" id="add-app-row-btn">＋ アプリを追加</button>
+                        <button type="button" class="btn" id="reset-apps-btn">↺ 初期の9アプリに戻す</button>
+                    </div>
+                    <div class="item-list" id="app-editor-list"></div>
+                </div>
+            </section>
+
+            <!-- 5. 全体保存・復元 -->
+            <section class="panel" id="panel-backup">
+                <div class="card">
+                    <h2>全設定のバックアップ・復元</h2>
+                    <p class="desc">基本表示設定・右ショートカット・左フォルダー・Googleアプリを1つのJSONファイルにまとめて保存・復元できます。</p>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary" id="export-all-json-btn">💾 全設定をJSON保存</button>
+                        <input type="file" id="import-all-json-input" accept=".json,application/json" hidden>
+                        <button type="button" class="btn" id="import-all-json-btn">📂 全設定JSONを読み込み</button>
+                        <button type="button" class="btn btn-danger" id="reset-design-btn">🗑 デザイン・アプリ設定のみ初期化</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+
+</html>
+
