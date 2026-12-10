@@ -1,0 +1,1540 @@
+﻿
+/* ========================================================================
+          amaken.css : 機能別スタイル目次
+          01 明るいテーマ／02 暗いテーマ／03 ページ全体／04 上部メニュー
+          05 左ランチャー／06 右ショートカット／07 中央検索／08 その他
+          ======================================================================== */
+/* 01. 明るいテーマ（ライトモード）の共通CSS変数定義 */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #3c4043;
+    --bar-bg: #f8f9fa;
+    --border-color: #dfe1e5;
+    --hover-bg: #f1f3f4;
+    --icon-bg: #ffffff;
+    --btn-bg: #f8f9fa;
+    --menu-bg: #ffffff;
+    --shadow-color: rgba(0,0,0,0.15);
+    --search-shadow: rgba(32, 33, 36, 0.28);
+    --icon-color: #9aa0a6;
+    --logo-b: #4285f4;
+    --logo-r: #ea4335;
+    --logo-y: #fbbc05;
+    --logo-g: #34a853;
+}
+
+/* 02. 暗いテーマ（ダークモード）の共通CSS変数定義（html要素に data-theme="dark" が付いた時に適用） */
+[data-theme="dark"] {
+    --bg-color: #202124;
+    --text-color: #e8eaed;
+    --bar-bg: #303134;
+    --border-color: #5f6368;
+    --hover-bg: #3c4043;
+    --icon-bg: #303134;
+    --btn-bg: #303134;
+    --menu-bg: #303134;
+    --shadow-color: rgba(0,0,0,0.5);
+    --search-shadow: rgba(0, 0, 0, 0.5);
+    --icon-color: #9aa0a6;
+    --logo-b: #8ab4f8;
+    --logo-r: #f28b82;
+    --logo-y: #fde293;
+    --logo-g: #81c995;
+}
+
+/* 03. ページ全体（body）の基本レイアウト：中央検索エリアを上下左右中央に配置し、上下左右バー分の余白を確保 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Meiryo, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-left: 60px;
+    padding-right: 60px;
+    padding-top: 60px;
+    box-sizing: border-box;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ========================================================================
+          04. 上部メニュー（画面上部に固定表示されるツールバー）
+          ======================================================================== */
+.favorites-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 45px;
+    background-color: var(--bar-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 5px 15px;
+    z-index: 300;
+    gap: 5px;
+    transition: background-color 0.3s;
+    flex-wrap: wrap;
+}
+
+/* 上部バー内のGoogle翻訳入力ボックス */
+.translate-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 4px 12px;
+    background-color: var(--bg-color);
+    margin-right: 5px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .translate-box:focus-within {
+        border-color: var(--logo-b);
+        box-shadow: 0 0 0 1px var(--logo-b);
+    }
+
+.translate-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 13px;
+    width: 120px;
+    margin-left: 6px;
+}
+
+    .translate-input::placeholder {
+        color: var(--icon-color);
+    }
+
+/* 上部バーに並ぶ各操作ボタンの共通スタイル */
+.action-btn {
+    background: transparent;
+    border: none;
+    color: var(--logo-b);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 16px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+    .action-btn:hover {
+        background-color: var(--hover-bg);
+    }
+
+.customize-open-action {
+    color: var(--logo-g);
+}
+
+/* PCでは左操作グループをそのまま横並びにする */
+.left-tools-group {
+    display: contents;
+}
+
+.right-tools .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .right-tools .action-btn:focus-visible {
+        outline: 2px solid var(--logo-b);
+        outline-offset: 2px;
+    }
+
+/* 上部バー右端に配置する操作ボタン群（margin-left: auto で右寄せ） */
+.right-tools {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.theme-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    color: var(--text-color);
+}
+
+    .theme-btn:hover {
+        background-color: var(--hover-bg);
+    }
+
+/* --- Googleアプリアイコン（9つのドット・PC/携帯共通で常時表示） --- */
+.app-launcher-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    margin-left: 2px;
+}
+
+/* 3×3のドットグリッドボタン（Googleアプリランチャー起動用） */
+.nine-dots {
+    display: grid;
+    grid-template-columns: repeat(3, 4px);
+    grid-template-rows: repeat(3, 4px);
+    gap: 2px;
+    width: 16px;
+    height: 16px;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    background: transparent;
+    border: none;
+    box-sizing: content-box;
+}
+
+    .nine-dots:hover,
+    .nine-dots[aria-expanded="true"] {
+        background-color: var(--hover-bg);
+    }
+
+    .nine-dots span {
+        width: 4px;
+        height: 4px;
+        background-color: var(--icon-color);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+/* Googleアプリ一覧の吹き出しポップアップメニュー（PC・携帯共通、初期状態は非表示） */
+.app-launcher-menu {
+    --arrow-left: 140px;
+    display: none;
+    position: fixed;
+    top: 56px;
+    right: 12px;
+    width: min(290px, calc(100vw - 24px));
+    background-color: var(--menu-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    padding: 14px;
+    z-index: 450;
+    box-sizing: border-box;
+}
+
+    .app-launcher-menu.is-open {
+        display: block;
+    }
+
+    .app-launcher-menu::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: calc(var(--arrow-left) - 10px);
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid var(--border-color);
+    }
+
+    .app-launcher-menu::after {
+        content: '';
+        position: absolute;
+        top: -9px;
+        left: calc(var(--arrow-left) - 9px);
+        border-left: 9px solid transparent;
+        border-right: 9px solid transparent;
+        border-bottom: 9px solid var(--menu-bg);
+    }
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 6px;
+}
+
+.app-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 12px;
+    padding: 8px 4px;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+    min-width: 0;
+}
+
+    .app-item:hover {
+        background-color: var(--hover-bg);
+    }
+
+    .app-item img {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 6px;
+        border-radius: 8px;
+        object-fit: contain;
+    }
+
+    .app-item .app-custom-glyph {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    .app-item span.app-label {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+/* ========================================================================
+          05. 左ランチャー（HTMLファイル・URLフォルダーを格納する左端ドック）
+          ======================================================================== */
+.left-launcher {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    height: 65vh;
+    min-width: 60px;
+    background-color: var(--bar-bg);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-bottom-right-radius: 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    z-index: 200;
+    overflow: hidden;
+    box-shadow: none;
+    transition: box-shadow 0.2s;
+}
+
+    .left-launcher:hover {
+        box-shadow: 4px 4px 16px var(--shadow-color);
+    }
+
+.launcher-content {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+    .launcher-content::-webkit-scrollbar {
+        height: 8px;
+    }
+
+    .launcher-content::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 4px;
+    }
+
+/* 個別のフォルダー列（通常時は幅60pxのアイコン表示、ホバーまたはピン固定時に展開） */
+.folder-col {
+    width: 60px;
+    min-width: 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    transition: width 0.2s ease, min-width 0.2s ease, background-color 0.2s ease;
+}
+
+    .folder-col:hover {
+        width: auto;
+        min-width: 220px;
+        max-width: 320px;
+        background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    .folder-col::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .folder-col::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 3px;
+    }
+
+.folder-title {
+    padding: 0 10px 10px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 5px;
+    text-align: center;
+    word-break: break-word;
+}
+
+.folder-title-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.folder-col:hover .folder-title, .folder-col.pinned .folder-title {
+    text-align: left;
+    padding: 0 15px 10px 15px;
+}
+
+.folder-col:hover .folder-title-inner, .folder-col.pinned .folder-title-inner {
+    justify-content: space-between;
+}
+
+.folder-title .title-text {
+    display: none;
+}
+
+.folder-col:hover .folder-title .title-text {
+    display: inline;
+}
+
+.folder-col.pinned {
+    width: auto;
+    min-width: 220px;
+    max-width: 320px;
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+    .folder-col.pinned .folder-title .title-text {
+        display: inline;
+    }
+
+    .folder-col.pinned .dock-btn {
+        justify-content: flex-start;
+    }
+
+        .folder-col.pinned .dock-btn span.text {
+            display: inline-block;
+        }
+
+/* フォルダー展開状態を固定するためのピン留めボタン（📍 / 📌） */
+.pin-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+    margin-left: 5px;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+    .pin-btn:hover {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+
+.folder-col:hover .pin-btn, .folder-col.pinned .pin-btn {
+    display: inline-block;
+}
+
+.dock-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    text-decoration: none;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    color: var(--text-color);
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.folder-col:hover .dock-btn {
+    justify-content: flex-start;
+}
+
+.dock-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.dock-btn img, .dock-btn svg {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+.dock-btn span.text {
+    display: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.folder-col:hover .dock-btn span.text {
+    display: inline-block;
+}
+
+/* ========================================================================
+          06. 右ショートカット（お気に入りWebサイト・Steamゲーム等を登録する右端バー）
+          ======================================================================== */
+.sidebar {
+    position: fixed;
+    top: 60px;
+    right: 0;
+    width: 60px;
+    height: 65vh;
+    background-color: var(--bar-bg);
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    border-bottom-left-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 10px;
+    padding-bottom: 20px;
+    z-index: 200;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+    .sidebar:hover {
+        width: 280px;
+        box-shadow: -4px 4px 16px var(--shadow-color);
+        overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 4px;
+    }
+
+.shortcuts-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.shortcut {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    height: 44px;
+    text-decoration: none;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    color: var(--text-color);
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 0;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+    .shortcut:hover {
+        background-color: var(--hover-bg);
+    }
+
+.shortcut-icon {
+    width: 60px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--icon-color);
+}
+
+    .shortcut-icon img {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        object-fit: contain;
+    }
+
+.shortcut-custom-glyph {
+    font-size: 18px;
+    line-height: 1;
+    color: var(--text-color);
+    user-select: none;
+}
+
+.icon-wrapper .shortcut-custom-glyph {
+    font-size: 16px;
+}
+
+.shortcut span.text {
+    display: none;
+    padding-right: 108px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar:hover .shortcut span.text {
+    display: inline;
+}
+
+/* 右ショートカットの各行にホバーした時に現れる操作ボタン群（✎ / ▲ / ▼ / ×） */
+.shortcut-controls {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.sidebar:hover .shortcut:hover .shortcut-controls {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ctrl-btn {
+    width: 22px;
+    height: 22px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+    .ctrl-btn:hover {
+        background-color: var(--hover-bg);
+        border-color: var(--logo-b);
+        color: var(--logo-b);
+    }
+
+    .ctrl-btn.del-btn:hover {
+        background-color: var(--logo-r);
+        border-color: var(--logo-r);
+        color: white;
+    }
+
+    .ctrl-btn.disabled {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+/* ========================================================================
+          07. 中央検索エリア（ロゴ・検索フォーム・検索実行ボタン）
+          ======================================================================== */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    margin-top: -10vh;
+}
+
+.logo {
+    font-size: 80px;
+    margin-bottom: 25px;
+    letter-spacing: -2px;
+    color: var(--logo-b);
+    transition: color 0.3s;
+}
+
+    .logo .red {
+        color: var(--logo-r);
+    }
+
+    .logo .blue {
+        color: var(--logo-b);
+    }
+
+    .logo .yellow {
+        color: var(--logo-y);
+    }
+
+    .logo .green {
+        color: var(--logo-g);
+    }
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 10px 20px;
+    margin: 0 auto 30px auto;
+    width: 80%;
+    max-width: 580px;
+    transition: box-shadow 0.2s, background-color 0.3s;
+    background-color: var(--bg-color);
+}
+
+    .search-box:hover, .search-box:focus-within {
+        box-shadow: 0 1px 6px var(--search-shadow);
+        border-color: transparent;
+    }
+
+.search-icon {
+    color: var(--icon-color);
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    background-color: transparent;
+    color: var(--text-color);
+}
+
+    .search-input::placeholder {
+        color: var(--icon-color);
+    }
+
+.buttons button {
+    background-color: var(--btn-bg);
+    border: 1px solid var(--btn-bg);
+    border-radius: 4px;
+    color: var(--text-color);
+    font-size: 14px;
+    margin: 0 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+    .buttons button:hover {
+        background-color: var(--hover-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+    }
+
+/* ========================================================================
+          08. その他
+          ======================================================================== */
+.folder-select-action {
+    color: #34a853;
+}
+
+.folder-restore-action {
+    color: #fbbc05;
+}
+
+.danger-action {
+    color: var(--logo-r);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.translate-symbol {
+    font-size: 14px;
+}
+
+.mobile-brand,
+#header-search-form,
+.mobile-menu-toggle,
+.mobile-bottom-nav,
+.mobile-section-title,
+.mobile-only-action,
+.folder-expand-btn,
+.mobile-menu-group-label {
+    display: none;
+}
+
+/* PCではフラット化して並び順を制御（「リセット」の隣にGoogleアプリボタンを配置） */
+.mobile-header-row,
+.header-controls {
+    display: contents;
+}
+
+@media (min-width: 901px) {
+    .translate-box {
+        order: 1;
+    }
+
+    #select-html-folder-btn {
+        order: 2;
+    }
+
+    #restore-folder-btn {
+        order: 3;
+    }
+
+    #add-url-btn {
+        order: 4;
+    }
+
+    #save-folders-btn {
+        order: 5;
+    }
+
+    #load-folders-btn {
+        order: 6;
+    }
+
+    #clear-favorites-btn {
+        order: 7;
+    }
+
+    .app-launcher-container {
+        order: 8;
+    }
+
+    .right-tools {
+        order: 9;
+    }
+}
+
+.shortcut-row {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+}
+
+.sidebar:hover .shortcut-row:hover .shortcut-controls,
+.sidebar:focus-within .shortcut-row:focus-within .shortcut-controls {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ========================================================================
+          09. 携帯・タブレット対応（幅900px以下：縦1列レイアウト＋下部固定ナビへ切替）
+          ======================================================================== */
+@media (max-width: 900px) {
+    html {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 0 0 calc(88px + env(safe-area-inset-bottom, 0px)) 0;
+        overflow-x: hidden;
+        overscroll-behavior-x: none;
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    .favorites-bar {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 300;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        padding: 0 10px;
+        box-shadow: 0 2px 8px var(--shadow-color);
+    }
+
+    .mobile-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        min-height: 56px;
+        padding: 6px 0;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .mobile-brand {
+        display: inline-block;
+        color: var(--logo-r);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -.03em;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    #header-search-form {
+        display: block;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+
+        #header-search-form .search-box {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            min-height: 38px;
+            padding: 4px 10px;
+            margin: 0;
+            border-radius: 19px;
+            overflow: hidden;
+        }
+
+        #header-search-form .search-icon {
+            font-size: 14px;
+            margin-right: 6px;
+            flex: 0 0 auto;
+        }
+
+        #header-search-form .search-input {
+            flex: 1 1 0%;
+            width: 0;
+            min-width: 0;
+            font-size: 16px;
+            text-overflow: ellipsis;
+        }
+
+    /* 携帯版：9つのドット（Googleアプリ一覧）ボタンを常時表示 */
+    .app-launcher-container {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .nine-dots {
+        width: 16px;
+        height: 16px;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--bg-color);
+    }
+
+    .app-launcher-menu {
+        top: 58px;
+        width: min(296px, calc(100vw - 20px));
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 6px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        background: var(--bg-color);
+        color: var(--text-color);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+        .mobile-menu-toggle[aria-expanded="true"] {
+            border-color: var(--logo-b);
+            color: var(--logo-b);
+        }
+
+    .header-controls {
+        display: none;
+        flex: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 12px 0 16px;
+        border-top: 1px solid var(--border-color);
+        max-height: min(78vh, 680px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
+
+        .header-controls.is-open {
+            display: flex;
+        }
+
+    .mobile-menu-group-label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--icon-color);
+        margin: 2px 2px -4px;
+    }
+
+    .translate-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        margin: 0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .translate-input {
+        flex: 1 1 0%;
+        width: 0;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .left-tools-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+        .left-tools-group .action-btn,
+        .right-tools .action-btn,
+        .right-tools .theme-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            padding: 6px 8px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.3;
+            text-align: center;
+            white-space: normal;
+            word-break: normal;
+            overflow-wrap: break-word;
+        }
+
+    #restore-folder-btn:not([hidden]) {
+        grid-column: 1 / -1;
+    }
+
+    .mobile-only-action {
+        display: flex;
+    }
+
+    .right-tools {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+    }
+
+        .right-tools .customize-open-action {
+            grid-column: 1 / -1;
+        }
+
+    .container {
+        order: 1;
+        width: 100%;
+        max-width: 680px;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 28px 16px 24px;
+        text-align: center;
+        scroll-margin-top: 70px;
+    }
+
+    .logo {
+        margin: 0 0 18px;
+        font-size: clamp(26px, 8.5vw, 56px);
+        letter-spacing: -1.5px;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+    }
+
+    .search-box {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 50px;
+        padding: 10px 16px;
+        margin-bottom: 14px;
+        overflow: hidden;
+    }
+
+    .search-input {
+        flex: 1 1 0%;
+        width: 0;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+        .buttons button {
+            min-height: 44px;
+            min-width: 0;
+            width: auto;
+            max-width: 100%;
+            margin: 0;
+            padding: 10px 24px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+    .left-launcher, .sidebar {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-width: 680px;
+        height: auto;
+        min-height: 0;
+        padding: 0 16px;
+        margin: 0 auto 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: visible;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        z-index: auto;
+        scroll-margin-top: 72px;
+    }
+
+        .left-launcher:hover, .sidebar:hover {
+            width: 100%;
+            max-width: 680px;
+            box-shadow: none;
+            overflow: visible;
+        }
+
+    .left-launcher {
+        order: 2;
+    }
+
+    .sidebar {
+        order: 3;
+    }
+
+    .mobile-section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0 0 12px;
+        padding: 0 3px;
+        font-size: 18px;
+        color: var(--text-color);
+        min-width: 0;
+    }
+
+        .mobile-section-title span {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--icon-color);
+            flex-shrink: 0;
+        }
+
+    .launcher-content {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .folder-col,
+    .folder-col:hover,
+    .folder-col.pinned {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        padding: 0;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        background: var(--bar-bg);
+        overflow: hidden;
+        transition: none;
+    }
+
+        .folder-title,
+        .folder-col:hover .folder-title,
+        .folder-col.pinned .folder-title {
+            margin: 0;
+            padding: 0;
+            border-bottom: 0;
+            text-align: left;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .folder-title-inner,
+        .folder-col:hover .folder-title-inner,
+        .folder-col.pinned .folder-title-inner {
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 52px;
+            padding: 8px 14px;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+        }
+
+            .folder-title-inner > span {
+                min-width: 0;
+                overflow-wrap: break-word;
+            }
+
+        .folder-title .title-text,
+        .folder-col:hover .folder-title .title-text {
+            display: inline;
+        }
+
+    .folder-expand-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 60px;
+        min-height: 36px;
+        padding: 4px 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-color);
+        background: var(--bg-color);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .pin-btn, .folder-col:hover .pin-btn, .folder-col.pinned .pin-btn {
+        display: none;
+    }
+
+    .folder-col .dock-btn {
+        display: none;
+    }
+
+    .folder-col.mobile-expanded .dock-btn {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        height: auto;
+        padding: 3px 0;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .folder-col.mobile-expanded .folder-title {
+        border-bottom: 0;
+    }
+
+    .folder-col .dock-btn span.text,
+    .folder-col.pinned .dock-btn span.text {
+        display: inline-block;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: break-word;
+        font-size: 14px;
+    }
+
+    .icon-wrapper {
+        width: 52px;
+        min-width: 52px;
+        height: 44px;
+    }
+
+    .shortcuts-container {
+        gap: 9px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .shortcut-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 58px;
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        background: var(--bar-bg);
+        overflow: hidden;
+    }
+
+    .shortcut {
+        flex: 1;
+        min-width: 0;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        min-height: 56px;
+        padding-right: 0;
+    }
+
+    .shortcut-icon {
+        width: 46px;
+        min-width: 46px;
+        height: 46px;
+    }
+
+    .shortcut span.text,
+    .sidebar:hover .shortcut span.text {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        padding: 0 4px 0 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 14px;
+    }
+
+    .shortcut-controls,
+    .sidebar:hover .shortcut-row:hover .shortcut-controls {
+        position: static;
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 3px;
+        padding: 0 6px 0 2px;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .ctrl-btn {
+        width: 32px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 290;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        min-height: 60px;
+        padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--border-color);
+        background: var(--bar-bg);
+        box-shadow: 0 -2px 10px var(--shadow-color);
+        overflow-x: hidden;
+    }
+
+        .mobile-bottom-nav a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-width: 0;
+            min-height: 47px;
+            border-radius: 12px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+            .mobile-bottom-nav a span:first-child {
+                font-size: 20px;
+            }
+
+            .mobile-bottom-nav a:active, .mobile-bottom-nav a:focus-visible {
+                color: var(--logo-b);
+                background: var(--hover-bg);
+            }
+}
+
+/* 10. 小型スマートフォン（幅380px以下） */
+@media (max-width: 380px) {
+    .favorites-bar {
+        padding: 0 8px;
+    }
+
+    .container,
+    .left-launcher,
+    .sidebar {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mobile-header-row {
+        gap: 4px;
+    }
+
+    .mobile-brand {
+        font-size: 14px;
+    }
+
+    #header-search-form .search-box {
+        padding: 4px 8px;
+    }
+
+    #header-search-form .search-icon {
+        margin-right: 4px;
+        font-size: 13px;
+    }
+
+    .nine-dots {
+        padding: 9px;
+    }
+
+    .mobile-menu-toggle {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .left-tools-group,
+    .right-tools {
+        gap: 6px;
+    }
+
+        .left-tools-group .action-btn,
+        .right-tools .action-btn,
+        .right-tools .theme-btn {
+            min-height: 40px;
+            padding: 6px 6px;
+            font-size: 12px;
+        }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .ctrl-btn {
+        width: 28px;
+        height: 34px;
+        font-size: 11px;
+    }
+
+    .shortcut-icon {
+        width: 40px;
+        min-width: 40px;
+    }
+}
+
+/* 11. 超小型スマートフォン（幅330px以下：ボタンを1列にして見切れゼロに） */
+@media (max-width: 330px) {
+    .left-tools-group,
+    .right-tools {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mobile-brand {
+        font-size: 13px;
+    }
+
+    .mobile-menu-toggle {
+        padding: 5px 7px;
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
