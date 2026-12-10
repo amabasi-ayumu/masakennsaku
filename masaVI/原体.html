@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- HTML5文書であることをブラウザに宣言します -->
+<html lang="ja">
+<!--
+    ページの表示場所（上部メニュー／左ランチャー／中央検索／右ショートカット）を定義します。
+    各要素の id は JavaScript から参照されるため、変更する場合は JS 側も確認してください。
+    スマホ幅では上部管理メニューが折りたたまれ、検索→フォルダー→ショートカットの順に表示します。
+-->
+<head>
+    <!-- 01. ページ設定：文字コード・表示幅・ページ名 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>まさ検索</title>
+    <!-- ブラウザのタブやブックマークに表示されるファビコンを指定 -->
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <!-- 02. JavaScript読込：defer によりHTML解析後に実行 -->
+    <script src="./masasuku.js?v=20261211r2" defer></script>
+
+    <!-- 03. CSS読込：テーマ・配置・ボタンなどを定義 -->
+       <link rel="stylesheet" href="./masaken.css?v=20261211r2">
+</head>
+<body>
+    <!-- ============================================================
+         04. 上部メニュー：翻訳・フォルダー管理・保存／読込・テーマ変更
+         ============================================================ -->
+    <header class="favorites-bar">
+        <!-- 04-0. 上段バー（PCでは横並び統合・スマホでは常に表示） -->
+        <div class="mobile-header-row">
+            <a class="mobile-brand" href="#search-section">まさ検索</a>
+            <form id="header-search-form">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" aria-label="上部検索" name="q" class="search-input" placeholder="まさ検索" required autocomplete="off">
+                </div>
+            </form>
+
+            <!-- Googleアプリランチャー（PCでは「リセット」の隣、スマホでは検索欄の隣に常時表示。中の9つのspanで3×3ドットを描画） -->
+            <div class="app-launcher-container">
+                <button type="button" class="nine-dots" id="app-launcher-btn" title="Googleアプリ一覧" aria-label="Googleアプリ一覧" aria-expanded="false" aria-controls="app-launcher-menu">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle"
+                    aria-expanded="false" aria-controls="mobile-action-panel">
+                ☰ メニュー
+            </button>
+        </div>
+
+        <!-- 操作ボタン群 -->
+        <div class="header-controls" id="mobile-action-panel">
+            <!-- 04-1. 翻訳フォーム（入力してEnterを押すとGoogle翻訳の日本語訳ページを新規タブで開く） -->
+            <form id="translate-form" class="translate-box">
+                <span class="translate-symbol">🌐</span>
+                <input type="text" aria-label="翻訳する文章" name="text" class="translate-input" placeholder="Google翻訳..." required>
+            </form>
+
+            <span class="mobile-menu-group-label">フォルダー（左側）の管理</span>
+            <!-- 04-2〜04-4. 左ランチャー用操作ボタン群（ローカルHTML読込・復元・一括URL追加・左保存/読込・リセット） -->
+            <div class="left-tools-group">
+                <button type="button" class="action-btn folder-select-action" id="select-html-folder-btn">📁 HTMLフォルダー</button>
+                <button type="button" id="restore-folder-btn" class="action-btn folder-restore-action" hidden>🔄 フォルダを許可して復元</button>
+
+                <input type="file" id="html-files-fallback-input" accept=".html,.htm,text/html" multiple hidden>
+                <button type="button" class="action-btn mobile-only-action" id="select-html-files-btn">📄 HTMLファイル選択</button>
+
+                <input type="file" id="url-folder-input" webkitdirectory directory hidden>
+                <button type="button" class="action-btn" id="add-url-btn" title="フォルダー内の .url / .webloc / .json / .csv を一括追加">📁 URLを追加</button>
+
+                <!-- 左ランチャー（フォルダー一覧）のJSON/CSV保存・読み込み -->
+                <button type="button" class="action-btn" id="save-folders-btn">💾 左保存</button>
+                <input type="file" id="import-folders-input" accept=".json,.csv,text/csv,application/json" hidden>
+                <button type="button" class="action-btn" id="load-folders-btn">📂 左読込</button>
+
+                <!-- 左ランチャーの登録情報をリセット -->
+                <button type="button" class="action-btn danger-action" id="clear-favorites-btn">🗑 リセット</button>
+            </div>
+
+            <span class="mobile-menu-group-label">ショートカット（右側）・表示設定</span>
+            <!-- 04-5. 右側の操作エリア（総合カスタマイズ別窓起動・右保存/読込・新規追加・テーマ切替） -->
+            <div class="right-tools">
+                <button type="button" class="action-btn" id="masa-help-btn">使い方</button>
+                <button type="button" class="action-btn" id="masa-history-btn">削除・変更履歴</button>
+                <button type="button" class="action-btn customize-open-action" id="open-customizer-btn" title="別ウィンドウで総合カスタマイズ画面を開く">⚙ 総合カスタマイズ</button>
+                <button type="button" class="action-btn" id="save-shortcuts-btn">💾 保存</button>
+                <input type="file" id="import-shortcuts-input" accept=".json,.csv,text/csv,application/json" hidden>
+                <button type="button" class="action-btn" id="load-shortcuts-btn">📂 読込</button>
+                <button type="button" class="action-btn" id="add-shortcut-btn">＋ 追加</button>
+                <button type="button" class="theme-btn" id="theme-toggle" title="テーマ切り替え">🌙 テーマ切替</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Googleアプリ一覧の吹き出しメニュー（PC・スマホ共通） -->
+    <div class="app-launcher-menu" id="app-launcher-menu" role="dialog" aria-label="Googleアプリ一覧">
+        <div class="app-grid" id="app-launcher-grid"></div>
+    </div>
+
+    <!-- ============================================================
+         05. 左ランチャー：HTMLファイル・URLフォルダーの一覧
+         ============================================================ -->
+    <aside class="left-launcher" id="folders-section" aria-label="フォルダー一覧">
+        <h2 class="mobile-section-title">フォルダー <span>HTML・登録URL</span></h2>
+        <div class="launcher-content" id="launcher-content"></div>
+    </aside>
+
+    <!-- ============================================================
+         06. 中央検索
+         ============================================================ -->
+    <main class="container" id="search-section">
+        <h1 class="logo">
+            <span class="red" id="main-logo-text">まさ検索</span>
+        </h1>
+        <form id="search-form">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" aria-label="メイン検索" name="q" class="search-input" id="main-search-input" placeholder="まさ検索" required autocomplete="off">
+            </div>
+            <div class="buttons">
+                <button type="submit" id="main-search-btn">まさ検索</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- ============================================================
+         07. 右ショートカット
+         ============================================================ -->
+    <aside class="sidebar" id="shortcuts-section" aria-label="ショートカット一覧">
+        <h2 class="mobile-section-title">ショートカット <span>Web・Steamゲーム</span></h2>
+        <div class="shortcuts-container" id="shortcut-list"></div>
+    </aside>
+
+    <!-- ============================================================
+         08. スマホ専用の下部ナビ
+         ============================================================ -->
+    <nav class="mobile-bottom-nav" aria-label="携帯用ナビゲーション">
+        <a href="#search-section"><span aria-hidden="true">🔎</span><span>検索</span></a>
+        <a href="#folders-section"><span aria-hidden="true">📁</span><span>フォルダー</span></a>
+        <a href="#shortcuts-section"><span aria-hidden="true">⭐</span><span>ショートカット</span></a>
+    </nav>
+
+    <!-- ============================================================
+         08-2. 保存形式選択：左・右共通のダイアログ
+         JSON / CSV / キャンセルを独立させる。
+         ============================================================ -->
+    <dialog id="save-format-dialog" class="save-format-dialog" aria-labelledby="save-format-title" aria-describedby="save-format-description">
+        <h2 id="save-format-title">保存形式の選択</h2>
+        <p id="save-format-description">保存するファイル形式を選択してください。</p>
+        <div class="save-format-options">
+            <button type="button" class="save-format-primary" id="save-format-json">JSON形式で保存</button>
+            <button type="button" class="save-format-primary" id="save-format-csv">CSV形式で保存</button>
+            <button type="button" id="save-format-cancel" autofocus>キャンセル（保存しない）</button>
+        </div>
+    </dialog>
+</body>
+</html>
